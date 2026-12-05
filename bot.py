@@ -66,7 +66,7 @@ def app_keyboard():
         )]],
         resize_keyboard=True
     )
-        async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
     user = get_user(user_id)
 
@@ -76,7 +76,8 @@ def app_keyboard():
             reply_markup=app_keyboard()
         )
         return
-        context.user_data.clear()
+
+    context.user_data.clear()
     context.user_data["registration_step"] = "email"
 
     await update.message.reply_text(
