@@ -67,10 +67,10 @@ def save_user(user_id, email, nickname, password_hash):
                )
            ]]
 
-    return ReplyKeyboardMarkup(
-        keyboard,
-        resize_keyboard=True
-    )
+           return ReplyKeyboardMarkup(
+               keyboard,
+               resize_keyboard=True
+           )
         async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
     user = get_user(user_id)
