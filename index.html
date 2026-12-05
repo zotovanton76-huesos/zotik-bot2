@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAME ARENA</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* {
+ box-sizing: border-box;
+}
+
+body {
+ margin: 0;
+ padding: 22px 16px;
+ background: #090d18;
+ color: white;
+ font-family: Arial, sans-serif;
+}
+
+.header {
+ text-align: center;
+ margin: 20px 0 30px;
+}
+
+.logo {
+ font-size: 32px;
+ font-weight: 900;
+ letter-spacing: 2px;
+}
+
+.logo span {
+ color: #9b72ff;
+}
+
+.sub {
+ color: #929bb4;
+ font-size: 12px;
+ margin-top: 9px;
+ letter-spacing: 2px;
+}
+
+h2 {
+ font-size: 19px;
+ margin: 25px 0 16px;
+}
+
+.games {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 14px;
+}
+
+.game {
+ background: #151c2e;
+ border: 1px solid #29334d;
+ border-radius: 17px;
+ overflow: hidden;
+ cursor: pointer;
+}
+
+.art {
+ height: 145px;
+ overflow: hidden;
+}
+
+.art img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ display: block;
+}
+
+.name {
+ padding: 13px 5px;
+ text-align: center;
+ font-weight: bold;
+ font-size: 12px;
+}
+
+.note {
+ text-align: center;
+ color: #77829d;
+ font-size: 11px;
+ margin-top: 30px;
+}
+</style>
+</head>
+<body>
+  <div class="header">
+ <div class="logo">GAME <span>ARENA</span></div>
+ <div class="sub">YOUR ESPORTS PLATFORM</div>
+</div>
+
+<h2>🎮 ВЫБЕРИ СВОЮ ИГРУ</h2>
+
+<div class="games">
+
+ <div class="game" onclick="choose('Standoff 2')">
+  <div class="art">
+   <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2507950/header.jpg" alt="Standoff 2">
+  </div>
+  <div class="name">STANDOFF 2</div>
+ </div>
+
+ <div class="game" onclick="choose('Brawl Stars')">
+  <div class="art">
+   <img src="https://cdn.brawlstars.com/game-assets/brawl-stars-logo.png" alt="Brawl Stars">
+  </div>
+  <div class="name">BRAWL STARS</div>
+ </div>
+
+ <div class="game" onclick="choose('Dota 2')">
+  <div class="art">
+   <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/570/header.jpg" alt="Dota 2">
+  </div>
+  <div class="name">DOTA 2</div>
+ </div>
+
+ <div class="game" onclick="choose('CS2')">
+  <div class="art">
+   <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg" alt="Counter Strike 2">
+  </div>
+  <div class="name">COUNTER STRIKE 2</div>
+ </div>
+
+</div>
+
+<div class="note">COMPETE • WIN • DOMINATE</div>
+<script>
+const tg = window.Telegram.WebApp;
+
+tg.ready();
+tg.expand();
+
+function choose(game) {
+ tg.sendData(JSON.stringify({
+  action: "choose_game",
+  game: game
+ }));
+}
+</script>
+
+</body>
+</html>
