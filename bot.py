@@ -164,8 +164,8 @@ async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
             "Придумай пароль минимум из 8 символов:"
         )
         return
-
-try:
+        
+        try:
             await update.message.delete()
         except Exception:
             pass
