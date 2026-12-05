@@ -169,16 +169,16 @@ async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
             reply_markup=app_keyboard()
         )
             async def web_app_data(
-    update: Update,
-    context: ContextTypes.DEFAULT_TYPE
-):
-    data = json.loads(update.effective_message.web_app_data.data)
-    game = data.get("game", "неизвестная игра")
+                update: Update,
+                context: ContextTypes.DEFAULT_TYPE
+            ):
+                data = json.loads(update.effective_message.web_app_data.data)
+                game = data.get("game", "неизвестная игра")
 
-    await update.message.reply_text(
-        f"🎮 Ты выбрал: {game}!\n\n"
-        "Скоро здесь появятся турниры!"
-    )
+                await update.message.reply_text(
+                    f"🎮 Ты выбрал: {game}!\n\n"
+                    "Скоро здесь появятся турниры!"
+                )
 
 
 app = Application.builder().token(TOKEN).build()
