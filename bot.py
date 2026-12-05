@@ -123,9 +123,8 @@ if step == "nickname":
         await update.message.reply_text(
             "Придумай пароль минимум из 8 символов:"
         )
-        return
-
-    if step == "password":
+        return 
+        if step == "password":
         if len(message) < 8:
             await update.message.reply_text(
                 "Пароль должен быть не короче 8 символов."
