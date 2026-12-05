@@ -58,19 +58,14 @@ def save_user(user_id, email, nickname, password_hash):
         return False
         from telegram import ReplyKeyboardMarkup, KeyboardButton
 
-        
-        def app_keyboard():
-            keyboard = [[
-                KeyboardButton(
-                    "🎮 Открыть GAME ARENA",
-                    web_app=WebAppInfo(url=WEB_APP_URL)
-               )
-           ]]
-
-           return ReplyKeyboardMarkup(
-               keyboard,
-               resize_keyboard=True
-           )
+def app_keyboard():
+    return ReplyKeyboardMarkup(
+        [[KeyboardButton(
+            "🎮 Открыть GAME ARENA",
+            web_app=WebAppInfo(url=WEB_APP_URL)
+        )]],
+        resize_keyboard=True
+    )
         async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
     user = get_user(user_id)
