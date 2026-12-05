@@ -181,7 +181,8 @@ async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 )
 
 
-app = Application.builder().token(TOKEN).build()async def web_app_data(
+app = Application.builder().token(TOKEN).build()
+async def web_app_data(
     update: Update,
     context: ContextTypes.DEFAULT_TYPE
 ):
