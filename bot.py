@@ -90,6 +90,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
     step = context.user_data.get("registration_step")
     message = update.message.text.strip()
+
     if not step:
         await update.message.reply_text(
             "Нажми /start, чтобы открыть меню."
@@ -110,7 +111,46 @@ async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
             "Отлично! Теперь придумай никнейм:"
         )
         return
-if step == "nickname":
+
+    if step == "nickname":
+        if len(message) < 3 or len(message) > 20:
+            await update.message.reply_text(
+                "Никнейм должен быть от 3 до 20 символов."
+            )
+            return
+
+        context.user_data["nickname"] = message
+        context.user_data["registration_step"] = "password"
+
+        await update.message.reply_text(
+            "Придумай пароль минимум из 8 символов:"
+        )
+async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    step = context.user_data.get("registration_step")
+    message = update.message.text.strip()
+
+    if not step:
+        await update.message.reply_text(
+            "Нажми /start, чтобы открыть меню."
+        )
+        return
+
+    if step == "email":
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", message):
+            await update.message.reply_text(
+                "Неправильная почта. Попробуй ещё раз:"
+            )
+            return
+
+        context.user_data["email"] = message.lower()
+        context.user_data["registration_step"] = "nickname"
+
+        await update.message.reply_text(
+            "Отлично! Теперь придумай никнейм:"
+        )
+        return
+
+    if step == "nickname":
         if len(message) < 3 or len(message) > 20:
             await update.message.reply_text(
                 "Никнейм должен быть от 3 до 20 символов."
@@ -124,24 +164,6 @@ if step == "nickname":
             "Придумай пароль минимум из 8 символов:"
         )
         return
-
-    if step == "password":
-        if len(message) < 8:
-            await update.message.reply_text(
-                "Пароль должен быть не короче 8 символов."
-            )
-            return
-
-        email = context.user_data["email"]
-        nickname = context.user_data["nickname"]
-
-        salt = secrets.token_bytes(16)
-        password_hash = hashlib.pbkdf2_hmac(
-            "sha256",
-            message.encode(),
-            salt,
-            310000
-        ).hex() + ":" + salt.hex()
 
 try:
             await update.message.delete()
