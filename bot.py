@@ -110,9 +110,9 @@ async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
             "Отлично! Теперь придумай никнейм:"
         )
         return
-        if step == "nickname":
-            if len(message) < 3 or len(message) > 20:
-               await update.message.reply_text(
+if step == "nickname":
+        if len(message) < 3 or len(message) > 20:
+            await update.message.reply_text(
                 "Никнейм должен быть от 3 до 20 символов."
             )
             return
