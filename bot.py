@@ -125,11 +125,11 @@ if step == "nickname":
         )
         return 
         if step == "password":
-        if len(message) < 8:
-            await update.message.reply_text(
-                "Пароль должен быть не короче 8 символов."
-            )
-            return
+            if len(message) < 8:
+                await update.message.reply_text(
+                    "Пароль должен быть не короче 8 символов."
+                )
+                return
 
         email = context.user_data["email"]
         nickname = context.user_data["nickname"]
