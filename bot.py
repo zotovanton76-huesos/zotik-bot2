@@ -177,7 +177,9 @@ async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
         f"🎮 Ты выбрал: {game}!\n\n"
         "Скоро здесь появятся турниры!"
     )
-    app = Application.builder().token(TOKEN).build()
+
+
+app = Application.builder().token(TOKEN).build()
 
 app.add_handler(CommandHandler("start", start))
 
