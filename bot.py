@@ -58,14 +58,14 @@ def save_user(user_id, email, nickname, password_hash):
         return False
         from telegram import ReplyKeyboardMarkup, KeyboardButton
 
-
+        
         def app_keyboard():
-    keyboard = [[
-        KeyboardButton(
-            "🎮 Открыть GAME ARENA",
-            web_app=WebAppInfo(url=WEB_APP_URL)
-        )
-    ]]
+            keyboard = [[
+                KeyboardButton(
+                    "🎮 Открыть GAME ARENA",
+                    web_app=WebAppInfo(url=WEB_APP_URL)
+               )
+           ]]
 
     return ReplyKeyboardMarkup(
         keyboard,
