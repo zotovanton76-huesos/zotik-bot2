@@ -195,3 +195,4 @@ async def web_app_data(
     )
 
 
+app = Application.builder().token(TOKEN).build()
