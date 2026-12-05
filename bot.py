@@ -143,11 +143,12 @@ if step == "nickname":
             310000
         ).hex() + ":" + salt.hex()
 
-        try:
+try:
             await update.message.delete()
         except Exception:
             pass
-            saved = save_user(
+
+        saved = save_user(
             update.effective_user.id,
             email,
             nickname,
@@ -162,23 +163,14 @@ if step == "nickname":
                 "Напиши /start и попробуй другую."
             )
             return
-            await update.message.reply_text(
+
+        await update.message.reply_text(
             "✅ Регистрация завершена!\n\n"
             f"Твой никнейм: {nickname}\n\n"
             "Теперь можешь открыть GAME ARENA:",
             reply_markup=app_keyboard()
         )
-            async def web_app_data(
-                update: Update,
-                context: ContextTypes.DEFAULT_TYPE
-            ):
-                data = json.loads(update.effective_message.web_app_data.data)
-                game = data.get("game", "неизвестная игра")
-
-                await update.message.reply_text(
-                    f"🎮 Ты выбрал: {game}!\n\n"
-                    "Скоро здесь появятся турниры!"
-                )
+           
 
 
 app = Application.builder().token(TOKEN).build()
