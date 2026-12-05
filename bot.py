@@ -181,24 +181,16 @@ async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 )
 
 
-app = Application.builder().token(TOKEN).build()
+app = Application.builder().token(TOKEN).build()async def web_app_data(
+    update: Update,
+    context: ContextTypes.DEFAULT_TYPE
+):
+    data = json.loads(update.effective_message.web_app_data.data)
+    game = data.get("game", "неизвестная игра")
 
-app.add_handler(CommandHandler("start", start))
-
-app.add_handler(
-    MessageHandler(
-        filters.StatusUpdate.WEB_APP_DATA,
-        web_app_data
+    await update.message.reply_text(
+        f"🎮 Ты выбрал: {game}!\n\n"
+        "Скоро здесь появятся турниры!"
     )
-)
 
-app.add_handler(
-    MessageHandler(
-        filters.TEXT & ~filters.COMMAND,
-        menu_buttons
-    )
-)
 
-init_db()
-
-app.run_polling()
