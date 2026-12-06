@@ -80,7 +80,9 @@ def hash_password(password):
         salt.encode(),
         100000
     ).hex()
-    return salt + ":" + password_hash
+    return salt + ":" + password_hash  
+
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
     user = get_user(user_id)
