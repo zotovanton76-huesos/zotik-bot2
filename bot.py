@@ -180,22 +180,22 @@ async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
             reply_markup=app_keyboard()
         )
         return
-        async def web_app_data(
-    update: Update,
-    context: ContextTypes.DEFAULT_TYPE
-):
-    try:
-        data = json.loads(update.effective_message.web_app_data.data)
-        game = data.get("game", "неизвестная игра")
+ async def web_app_data(
+     update: Update,
+     context: ContextTypes.DEFAULT_TYPE
+ ):
+     try:
+         data = json.loads(update.effective_message.web_app_data.data)
+         game = data.get("game", "неизвестная игра")
 
-        await update.message.reply_text(
-            f"🎮 Ты выбрал: {game}!\n\n"
-            "Скоро здесь появятся турниры!"
-        )
-    except (ValueError, AttributeError, TypeError):
-        await update.message.reply_text(
-            "Не удалось обработать выбор игры. Попробуй ещё раз."
-        )
+         await update.message.reply_text(
+             f"🎮 Ты выбрал: {game}!\n\n"
+             "Скоро здесь появятся турниры!"
+         )
+     except (ValueError, AttributeError, TypeError):
+         await update.message.reply_text(
+             "Не удалось обработать выбор игры. Попробуй ещё раз."
+         )
         def main():
     if not TOKEN:
         raise RuntimeError("Не найден BOT_TOKEN в переменных окружения")
