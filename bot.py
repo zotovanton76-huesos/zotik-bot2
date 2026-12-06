@@ -201,7 +201,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     )
 def main():
     if not TOKEN:
-        raise RuntimeError("Не найден BOT_TOKEN в переменных окружения")
+        raise RuntimeError("Не найден BOT_TOKEN")
 
     init_db()
 
