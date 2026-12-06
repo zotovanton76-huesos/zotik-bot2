@@ -81,25 +81,25 @@ def hash_password(password):
         100000
     ).hex()
     return salt + ":" + password_hash
-  async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-      user_id = update.effective_user.id
-      user = get_user(user_id)
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    user_id = update.effective_user.id
+    user = get_user(user_id)
 
-      if user:
-          await update.message.reply_text(
-              f"🎮 С возвращением, {user[2]}!",
-              reply_markup=app_keyboard()
-          )
-          return
+    if user:
+        await update.message.reply_text(
+            f"🎮 С возвращением, {user[2]}!",
+            reply_markup=app_keyboard()
+        )
+        return
 
-      context.user_data.clear()
-      context.user_data["registration_step"] = "email"
+    context.user_data.clear()
+    context.user_data["registration_step"] = "email"
 
-      await update.message.reply_text(
-          "🎮 GAME ARENA\n\n"
-          "Добро пожаловать!\n"
-          "Для регистрации введи свою электронную почту:"
-      )
+    await update.message.reply_text(
+        "🎮 GAME ARENA\n\n"
+        "Добро пожаловать!\n"
+        "Для регистрации введи свою электронную почту:"
+    )
     async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not update.message or not update.message.text:
         return
