@@ -199,7 +199,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Добро пожаловать!\n"
         "Для регистрации введи свою электронную почту:"
     )
-        def main():
+def main():
     if not TOKEN:
         raise RuntimeError("Не найден BOT_TOKEN в переменных окружения")
 
