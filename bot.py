@@ -10,6 +10,7 @@ from telegram import (
 from telegram.ext import (
     Application,
     CommandHandler,
+    CallbackQueryHandler,
     MessageHandler,
     ContextTypes,
     filters
@@ -23,6 +24,7 @@ import re
 import json
 
 TOKEN = os.getenv("BOT_TOKEN")
+CHANNEL = "@tohAa2280"
 
 WEB_APP_URL = "https://zotovanton76-huesos.github.io/zotik-bot2/"
 DATABASE = os.getenv("DATABASE_PATH", "game_arena.db")
@@ -65,12 +67,11 @@ def save_user(user_id, email, nickname, password_hash):
 def app_keyboard():
     return ReplyKeyboardMarkup(
         [[KeyboardButton(
-            "🎮 Открыть GAME ARENA",
+            "🎮 Открыть ZOTIK PLAY",
             web_app=WebAppInfo(url=WEB_APP_URL)
         )]],
         resize_keyboard=True
     )
-
 
 def hash_password(password):
     salt = secrets.token_hex(16)
@@ -84,25 +85,61 @@ def hash_password(password):
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    user_id = update.effective_user.id
-    user = get_user(user_id)
-
-    if user:
-        await update.message.reply_text(
-            f"🎮 С возвращением, {user[2]}!",
-            reply_markup=app_keyboard()
-        )
-        return
-
-    context.user_data.clear()
-    context.user_data["registration_step"] = "email"
-
     await update.message.reply_text(
-        "🎮 GAME ARENA\n\n"
-        "Добро пожаловать!\n"
-        "Для регистрации введи свою электронную почту:"
+        "🎮 ZOTIK PLAY\n\n"
+        "Добро пожаловать!\n\n"
+        "Чтобы продолжить, подпишись на наш Telegram-канал:",
+        reply_markup=subscription_keyboard()
     )
 
+def subscription_keyboard():
+    keyboard = [
+        [InlineKeyboardButton(
+            "📢 ПОДПИСАТЬСЯ НА КАНАЛ",
+            url="https://t.me/tohAa2280"
+        )],
+        [InlineKeyboardButton(
+            "✅ Я ПОДПИСАЛСЯ",
+            callback_data="check_subscription"
+        )]
+    ]
+    return InlineKeyboardMarkup(keyboard)
+     
+async def check_subscription(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    query = update.callback_query
+    await query.answer()
+
+    try:
+        member = await context.bot.get_chat_member(
+            chat_id=CHANNEL,
+            user_id=query.from_user.id
+        )
+
+        if member.status not in ("member", "administrator", "creator"):
+            await query.message.reply_text(
+                "❌ Ты ещё не подписался на наш канал!"
+            )
+            return
+
+        user = get_user(query.from_user.id)
+
+        if user:
+            await query.message.reply_text(
+                f"🎮 С возвращением, {user[2]}!",
+                reply_markup=app_keyboard()
+            )
+        else:
+            await query.message.reply_text(
+                "🎮 ZOTIK PLAY\n\n"
+                "Подписка подтверждена! Открой приложение для регистрации.",
+                reply_markup=app_keyboard()
+            )
+
+    except Exception:
+        await query.message.reply_text(
+            "Не удалось проверить подписку. Попробуй ещё раз."
+        )
+        
 async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not update.message or not update.message.text:
         return
@@ -229,6 +266,13 @@ def main():
     app = Application.builder().token(TOKEN).build()
 
     app.add_handler(CommandHandler("start", start))
+ 
+    app.add_handler(
+        CallbackQueryHandler(
+            check_subscription,
+            pattern="^check_subscription$"
+        )
+    )
 
     app.add_handler(
         MessageHandler(
