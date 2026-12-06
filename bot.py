@@ -2,8 +2,11 @@ from telegram import (
     Update,
     InlineKeyboardButton,
     InlineKeyboardMarkup,
-    WebAppInfo
+    WebAppInfo,
+    ReplyKeyboardMarkup,
+    KeyboardButton
 )
+
 from telegram.ext import (
     Application,
     CommandHandler,
@@ -11,6 +14,7 @@ from telegram.ext import (
     ContextTypes,
     filters
 )
+
 import os
 import sqlite3
 import hashlib
@@ -42,9 +46,7 @@ def get_user(user_id):
             "SELECT * FROM users WHERE user_id = ?",
             (user_id,)
         ).fetchone()
-
-
-def save_user(user_id, email, nickname, password_hash):
+        def save_user(user_id, email, nickname, password_hash):
     try:
         with sqlite3.connect(DATABASE) as conn:
             conn.execute(
@@ -56,7 +58,7 @@ def save_user(user_id, email, nickname, password_hash):
         return True
     except sqlite3.IntegrityError:
         return False
-        from telegram import ReplyKeyboardMarkup, KeyboardButton
+
 
 def app_keyboard():
     return ReplyKeyboardMarkup(
@@ -66,7 +68,18 @@ def app_keyboard():
         )]],
         resize_keyboard=True
     )
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+
+
+def hash_password(password):
+    salt = secrets.token_hex(16)
+    password_hash = hashlib.pbkdf2_hmac(
+        "sha256",
+        password.encode(),
+        salt.encode(),
+        100000
+    ).hex()
+    return salt + ":" + password_hash
+    async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
     user = get_user(user_id)
 
@@ -85,9 +98,10 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Добро пожаловать!\n"
         "Для регистрации введи свою электронную почту:"
     )
+    async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    if not update.message or not update.message.text:
+        return
 
-
-async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
     step = context.user_data.get("registration_step")
     message = update.message.text.strip()
 
@@ -125,50 +139,17 @@ async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text(
             "Придумай пароль минимум из 8 символов:"
         )
-async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    step = context.user_data.get("registration_step")
-    message = update.message.text.strip()
-
-    if not step:
-        await update.message.reply_text(
-            "Нажми /start, чтобы открыть меню."
-        )
         return
-
-    if step == "email":
-        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", message):
+        if step == "password":
+        if len(message) < 8:
             await update.message.reply_text(
-                "Неправильная почта. Попробуй ещё раз:"
+                "Пароль слишком короткий. Нужно минимум 8 символов:"
             )
             return
 
-        context.user_data["email"] = message.lower()
-        context.user_data["registration_step"] = "nickname"
-
-        await update.message.reply_text(
-            "Отлично! Теперь придумай никнейм:"
-        )
-        return
-
-    if step == "nickname":
-        if len(message) < 3 or len(message) > 20:
-            await update.message.reply_text(
-                "Никнейм должен быть от 3 до 20 символов."
-            )
-            return
-
-        context.user_data["nickname"] = message
-        context.user_data["registration_step"] = "password"
-
-        await update.message.reply_text(
-            "Придумай пароль минимум из 8 символов:"
-        )
-        return
-        
-        try:
-            await update.message.delete()
-        except Exception:
-            pass
+        email = context.user_data["email"]
+        nickname = context.user_data["nickname"]
+        password_hash = hash_password(message)
 
         saved = save_user(
             update.effective_user.id,
@@ -192,40 +173,49 @@ async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
             "Теперь можешь открыть GAME ARENA:",
             reply_markup=app_keyboard()
         )
-           
-
-
-app = Application.builder().token(TOKEN).build()
-async def web_app_data(
+        return
+        async def web_app_data(
     update: Update,
     context: ContextTypes.DEFAULT_TYPE
 ):
-    data = json.loads(update.effective_message.web_app_data.data)
-    game = data.get("game", "неизвестная игра")
+    try:
+        data = json.loads(update.effective_message.web_app_data.data)
+        game = data.get("game", "неизвестная игра")
 
-    await update.message.reply_text(
-        f"🎮 Ты выбрал: {game}!\n\n"
-        "Скоро здесь появятся турниры!"
+        await update.message.reply_text(
+            f"🎮 Ты выбрал: {game}!\n\n"
+            "Скоро здесь появятся турниры!"
+        )
+    except (ValueError, AttributeError, TypeError):
+        await update.message.reply_text(
+            "Не удалось обработать выбор игры. Попробуй ещё раз."
+        )
+        def main():
+    if not TOKEN:
+        raise RuntimeError("Не найден BOT_TOKEN в переменных окружения")
+
+    init_db()
+
+    app = Application.builder().token(TOKEN).build()
+
+    app.add_handler(CommandHandler("start", start))
+
+    app.add_handler(
+        MessageHandler(
+            filters.StatusUpdate.WEB_APP_DATA,
+            web_app_data
+        )
     )
 
-
-app = Application.builder().token(TOKEN).build()
-app.add_handler(CommandHandler("start", start))
-
-app.add_handler(
-    MessageHandler(
-        filters.StatusUpdate.WEB_APP_DATA,
-        web_app_data
+    app.add_handler(
+        MessageHandler(
+            filters.TEXT & ~filters.COMMAND,
+            menu_buttons
+        )
     )
-)
 
-app.add_handler(
-    MessageHandler(
-        filters.TEXT & ~filters.COMMAND,
-        menu_buttons
-    )
-)
+    app.run_polling()
 
-init_db()
 
-app.run_polling()
+if __name__ == "__main__":
+    main()
