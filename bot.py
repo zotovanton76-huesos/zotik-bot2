@@ -24,7 +24,7 @@ import re
 import json
 
 TOKEN = os.getenv("BOT_TOKEN")
-CHANNEL = "@tohaplay_news"
+CHANNEL = "@tohAa2280"
 
 WEB_APP_URL = "https://zotovanton76-huesos.github.io/zotik-bot2/"
 DATABASE = os.getenv("DATABASE_PATH", "game_arena.db")
