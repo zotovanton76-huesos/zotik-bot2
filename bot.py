@@ -45,8 +45,10 @@ def get_user(user_id):
         return conn.execute(
             "SELECT * FROM users WHERE user_id = ?",
             (user_id,)
-        ).fetchone()
-        def save_user(user_id, email, nickname, password_hash):
+).fetchone()
+
+
+def save_user(user_id, email, nickname, password_hash):
     try:
         with sqlite3.connect(DATABASE) as conn:
             conn.execute(
