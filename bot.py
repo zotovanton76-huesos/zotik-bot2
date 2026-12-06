@@ -199,7 +199,6 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Добро пожаловать!\n"
         "Для регистрации введи свою электронную почту:"
     )
-def main():
 async def web_app_data(
     update: Update,
     context: ContextTypes.DEFAULT_TYPE
@@ -219,6 +218,9 @@ async def web_app_data(
         await update.effective_message.reply_text(
             "Не удалось обработать выбор игры. Попробуй ещё раз."
         )
+
+
+def main():
     if not TOKEN:
         raise RuntimeError("Не найден BOT_TOKEN")
 
