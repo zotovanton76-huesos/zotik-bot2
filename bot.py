@@ -135,10 +135,11 @@ async def check_subscription(update: Update, context: ContextTypes.DEFAULT_TYPE)
                 reply_markup=app_keyboard()
             )
 
-    except Exception:
-        await query.message.reply_text(
-            "Не удалось проверить подписку. Попробуй ещё раз."
-        )
+except Exception as e:
+    print("ОШИБКА ПРОВЕРКИ ПОДПИСКИ:", repr(e))
+    await query.message.reply_text(
+        "Не удалось проверить подписку. Попробуй ещё раз."
+    )
         
 async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not update.message or not update.message.text:
