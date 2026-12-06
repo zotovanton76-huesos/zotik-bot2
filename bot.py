@@ -146,12 +146,12 @@ async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         return 
 
-   if step == "password":
-       if len(message) < 8:
-           await update.message.reply_text(
-               "Пароль слишком короткий. Нужно минимум 8 символов:"
-           )
-           return
+    if step == "password":
+        if len(message) < 8:
+            await update.message.reply_text(
+                "Пароль слишком короткий. Нужно минимум 8 символов:"
+            )
+            return
 
         email = context.user_data["email"]
         nickname = context.user_data["nickname"]
