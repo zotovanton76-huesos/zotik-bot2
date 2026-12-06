@@ -200,6 +200,25 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Для регистрации введи свою электронную почту:"
     )
 def main():
+async def web_app_data(
+    update: Update,
+    context: ContextTypes.DEFAULT_TYPE
+):
+    try:
+        raw_data = update.effective_message.web_app_data.data
+        data = json.loads(raw_data)
+        game = data.get("game", "неизвестная игра")
+
+        await update.effective_message.reply_text(
+            f"🎮 Ты выбрал: {game}!\n\n"
+            "Скоро здесь появятся турниры!"
+        )
+
+    except Exception as error:
+        print(f"Ошибка Web App: {error}")
+        await update.effective_message.reply_text(
+            "Не удалось обработать выбор игры. Попробуй ещё раз."
+        )
     if not TOKEN:
         raise RuntimeError("Не найден BOT_TOKEN")
 
