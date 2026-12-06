@@ -3,142 +3,264 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GAME ARENA</title>
+<title>ZOTIK PLAY</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
 * {
- box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
- margin: 0;
- padding: 22px 16px;
- background: #090d18;
- color: white;
- font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 18px 15px 30px;
+  background: #080914;
+  color: white;
+  font-family: Arial, sans-serif;
 }
 
 .header {
- text-align: center;
- margin: 20px 0 30px;
+  text-align: center;
+  margin: 12px 0 22px;
 }
 
 .logo {
- font-size: 32px;
- font-weight: 900;
- letter-spacing: 2px;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 2px;
 }
 
 .logo span {
- color: #9b72ff;
+  color: #a477ff;
 }
 
 .sub {
- color: #929bb4;
- font-size: 12px;
- margin-top: 9px;
- letter-spacing: 2px;
+  color: #85839c;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 6px;
 }
 
-h2 {
- font-size: 19px;
- margin: 25px 0 16px;
+.balance {
+  background: linear-gradient(120deg, #21163c, #15172b);
+  border: 1px solid #54358a;
+  border-radius: 15px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  cursor: pointer;
+}
+
+.balance-label {
+  color: #aaa2c5;
+  font-size: 12px;
+}
+
+.balance-value {
+  font-size: 21px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.add-money {
+  background: #8655e8;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: bold;
+  margin: 0 0 13px;
 }
 
 .games {
- display: grid;
- grid-template-columns: 1fr 1fr;
- gap: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
 }
-
-.game {
- background: #151c2e;
- border: 1px solid #29334d;
- border-radius: 17px;
- overflow: hidden;
- cursor: pointer;
+ .game {
+  background: #151629;
+  border: 1px solid #30264c;
+  border-radius: 13px;
+  overflow: hidden;
+  cursor: pointer;
 }
 
 .art {
- height: 145px;
- overflow: hidden;
+  height: 105px;
+  overflow: hidden;
 }
 
 .art img {
- width: 100%;
- height: 100%;
- object-fit: cover;
- display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.name {
- padding: 13px 5px;
- text-align: center;
- font-weight: bold;
- font-size: 12px;
+.game-name {
+  padding: 11px 5px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
 
-.note {
- text-align: center;
- color: #77829d;
- font-size: 11px;
- margin-top: 30px;
+.streams {
+  margin-top: 23px;
+  padding: 17px;
+  border-radius: 15px;
+  border: 1px solid #56318b;
+  background: linear-gradient(120deg, #25133e, #151629);
+  cursor: pointer;
 }
-</style>
+
+.stream-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stream-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.live {
+  color: white;
+  background: #e23b59;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.stream-description {
+  color: #aaa2bd;
+  font-size: 11px;
+  margin-top: 9px;
+}
+
+.bottom {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.bottom button {
+  flex: 1;
+  padding: 13px 5px;
+  background: #17182b;
+  border: 1px solid #30264c;
+  border-radius: 11px;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+ </style>
 </head>
 <body>
-  <div class="header">
- <div class="logo">GAME <span>ARENA</span></div>
- <div class="sub">YOUR ESPORTS PLATFORM</div>
+
+<div class="header">
+  <div class="logo">ZOTIK <span>PLAY</span></div>
+  <div class="sub">YOUR ESPORTS ARENA</div>
 </div>
 
-<h2>🎮 ВЫБЕРИ СВОЮ ИГРУ</h2>
+<div class="balance" onclick="topUp()">
+  <div>
+    <div class="balance-label">💎 МОЙ БАЛАНС</div>
+    <div class="balance-value">0.00 USDT</div>
+  </div>
+  <div class="add-money">＋ ПОПОЛНИТЬ</div>
+</div>
+
+<div class="section-title">🎮 ИГРЫ</div>
 
 <div class="games">
 
- <div class="game" onclick="choose('Standoff 2')">
-  <div class="art">
-   <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2507950/header.jpg" alt="Standoff 2">
+  <div class="game" onclick="choose('Dota 2')">
+    <div class="art">
+      <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/570/header.jpg">
+    </div>
+    <div class="game-name">DOTA 2</div>
   </div>
-  <div class="name">STANDOFF 2</div>
- </div>
 
- <div class="game" onclick="choose('Brawl Stars')">
-  <div class="art">
-   <img src="https://cdn.brawlstars.com/game-assets/brawl-stars-logo.png" alt="Brawl Stars">
+  <div class="game" onclick="choose('CS2')">
+    <div class="art">
+      <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg">
+    </div>
+    <div class="game-name">COUNTER STRIKE 2</div>
   </div>
-  <div class="name">BRAWL STARS</div>
- </div>
 
- <div class="game" onclick="choose('Dota 2')">
-  <div class="art">
-   <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/570/header.jpg" alt="Dota 2">
+<div class="game" onclick="choose('Brawl Stars')">
+    <div class="art">
+      <img src="https://cdn.brawlstars.com/game-assets/brawl-stars-logo.png">
+    </div>
+    <div class="game-name">BRAWL STARS</div>
   </div>
-  <div class="name">DOTA 2</div>
- </div>
 
- <div class="game" onclick="choose('CS2')">
-  <div class="art">
-   <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg" alt="Counter Strike 2">
+  <div class="game" onclick="choose('Standoff 2')">
+    <div class="art">
+      <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2507950/header.jpg">
+    </div>
+    <div class="game-name">STANDOFF 2</div>
   </div>
-  <div class="name">COUNTER STRIKE 2</div>
- </div>
 
 </div>
 
-<div class="note">COMPETE • WIN • DOMINATE</div>
+<div class="streams" onclick="openStreams()">
+  <div class="stream-top">
+    <div class="stream-title">📺 ТРАНСЛЯЦИИ</div>
+    <div class="live">● LIVE</div>
+  </div>
+  <div class="stream-description">
+    Смотри турниры и игровые сражения
+  </div>
+</div>
+
+<div class="bottom">
+  <button onclick="openProfile()">👤 Профиль</button>
+  <button onclick="openSettings()">⚙️ Настройки</button>
+</div>
+
 <script>
 const tg = window.Telegram.WebApp;
 
 tg.ready();
 tg.expand();
 
+function sendAction(action) {
+  tg.sendData(JSON.stringify({
+    action: action
+  }));
+}
+
 function choose(game) {
- tg.sendData(JSON.stringify({
-  action: "choose_game",
-  game: game
- }));
+  tg.sendData(JSON.stringify({
+    action: "choose_game",
+    game: game
+  }));
+}
+
+function topUp() {
+  sendAction("top_up");
+}
+
+function openStreams() {
+  sendAction("open_streams");
+}
+
+function openProfile() {
+  sendAction("open_profile");
+}
+
+function openSettings() {
+  sendAction("open_settings");
 }
 </script>
 
