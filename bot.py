@@ -102,7 +102,9 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Добро пожаловать!\n"
         "Для регистрации введи свою электронную почту:"
     )
-    async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
+
+    
+async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not update.message or not update.message.text:
         return
 
