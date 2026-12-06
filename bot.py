@@ -110,6 +110,9 @@ async def check_subscription(update: Update, context: ContextTypes.DEFAULT_TYPE)
     await query.answer()
 
     try:
+        bot_info = await context.bot.get_me()
+        print("ИМЯ БОТА:", bot_info.username)
+        print("КАНАЛ:", CHANNEL)
         member = await context.bot.get_chat_member(
             chat_id=CHANNEL,
             user_id=query.from_user.id
