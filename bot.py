@@ -144,7 +144,8 @@ async def menu_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text(
             "Придумай пароль минимум из 8 символов:"
         )
-        return
+        return 
+
         if step == "password":
         if len(message) < 8:
             await update.message.reply_text(
