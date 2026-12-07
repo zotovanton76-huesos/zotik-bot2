@@ -339,6 +339,9 @@ body {
 
 <script>
 const tg = window.Telegram.WebApp;
+console.log("Telegram WebApp:", window.Telegram);
+console.log("Telegram initData:", tg.initData);
+console.log("Telegram platform:", tg.platform);
 
 tg.ready();
 tg.expand();
