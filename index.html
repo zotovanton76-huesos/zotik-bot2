@@ -339,9 +339,11 @@ body {
 
 <script>
 const tg = window.Telegram.WebApp;
-console.log("Telegram WebApp:", window.Telegram);
-console.log("Telegram initData:", tg.initData);
-console.log("Telegram platform:", tg.platform);
+
+alert("initData: " + (tg.initData ? "ЕСТЬ" : "ПУСТО"));
+
+tg.ready();
+tg.expand();
 
 tg.ready();
 tg.expand();
