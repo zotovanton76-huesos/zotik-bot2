@@ -357,10 +357,42 @@ function choose(game) {
   }));
 }
 
+let selectedTopUp = 0;
+
 function topUp() {
-  sendAction("top_up");
+  document.getElementById("topupModal").style.display = "flex";
 }
 
+function closeTopUp() {
+  document.getElementById("topupModal").style.display = "none";
+}
+
+function selectTopUp(amount) {
+  selectedTopUp = amount;
+
+  document.getElementById("customTopUp").value = "";
+
+  document.querySelectorAll(".topup-options button").forEach(button => {
+    button.classList.remove("selected");
+  });
+
+  event.currentTarget.classList.add("selected");
+}
+
+function continueTopUp() {
+  const custom = Number(document.getElementById("customTopUp").value);
+  const amount = custom > 0 ? custom : selectedTopUp;
+
+  if (!amount || amount < 1) {
+    alert("Выбери сумму пополнения!");
+    return;
+  }
+
+  tg.sendData(JSON.stringify({
+    action: "top_up",
+    amount: amount
+  }));
+}
 function openStreams() {
   sendAction("open_streams");
 }
