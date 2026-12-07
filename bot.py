@@ -57,6 +57,32 @@ async def create_crypto_invoice(user_id, amount):
         raise RuntimeError("CryptoBot не создал счёт")
 
     return result["result"]
+async def check_crypto_invoice(invoice_id):
+    headers = {
+        "Crypto-Pay-API-Token": CRYPTO_PAY_TOKEN
+    }
+
+    data = {
+        "invoice_ids": str(invoice_id)
+    }
+
+    async with aiohttp.ClientSession() as session:
+        async with session.post(
+            f"{CRYPTO_PAY_API}/getInvoices",
+            headers=headers,
+            json=data
+        ) as response:
+            result = await response.json()
+
+    if not result.get("ok"):
+        return None
+
+    invoices = result.get("result", {}).get("items", [])
+
+    if not invoices:
+        return None
+
+    return invoices[0]
 CHANNEL = "@tohAa2280"
 
 WEB_APP_URL = "https://zotovanton76-huesos.github.io/zotik-bot2/"
