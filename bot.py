@@ -576,8 +576,10 @@ def verify_telegram_init_data(init_data):
         user_data = json.loads(data["user"])
         return user_data
 
-    except Exception:
-        return None
+    except Exception as error:
+      print("Ошибка проверки Telegram:",
+    repr(error))
+      return None
 
 
 async def stop_web_server(application):
