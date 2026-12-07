@@ -536,6 +536,7 @@ async def start_web_server(application):
 
 def verify_telegram_init_data(init_data):
     if not init_data or not TOKEN:
+        print("Telegram initData check: missing data", bool(init_data), bool(TOKEN))
         return None
 
     try:
