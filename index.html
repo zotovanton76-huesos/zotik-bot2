@@ -379,7 +379,7 @@ function selectTopUp(amount) {
   event.currentTarget.classList.add("selected");
 }
 
-function continueTopUp() {
+async function continueTopUp() {
   const custom = Number(document.getElementById("customTopUp").value);
   const amount = custom > 0 ? custom : selectedTopUp;
 
@@ -388,10 +388,34 @@ function continueTopUp() {
     return;
   }
 
-  tg.sendData(JSON.stringify({
-    action: "top_up",
-    amount: amount
-  }));
+  try {
+    const response = await fetch(
+      "https://lucid-creativity-production-b50955f0.up.railway.app/api/create-invoice",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          initData: tg.initData,
+          amount: amount
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      alert(result.error || "Ошибка создания счёта");
+      return;
+    }
+
+    tg.openLink(result.invoice_url);
+
+  } catch (error) {
+    alert("Не удалось подключиться к серверу");
+    console.log(error);
+  }
 }
 function openStreams() {
   sendAction("open_streams");
