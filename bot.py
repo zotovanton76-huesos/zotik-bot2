@@ -578,10 +578,8 @@ def verify_telegram_init_data(init_data):
         return user_data
 
     except Exception as error:
-      print("Ошибка проверки Telegram:",
-    repr(error))
-      return None
-
+        print("Ошибка проверки Telegram:", repr(error))
+        return None
 
 async def stop_web_server(application):
     runner = application.bot_data.get("web_runner")
