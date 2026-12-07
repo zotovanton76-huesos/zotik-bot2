@@ -494,15 +494,15 @@ async def start_web_server(application):
                 "Access-Control-Allow-Headers": "Content-Type"
            }
        )
-   web_app.router.add_post(
-       "/api/create-invoice",
-       create_invoice_api
-   )
-
-   web_app.router.add_options(
+    web_app.router.add_post(
         "/api/create-invoice",
-        invoice_options
-   )
+        create_invoice_api
+    )
+
+    web_app.router.add_options(
+         "/api/create-invoice",
+         invoice_options
+    )
 
                 
                 
