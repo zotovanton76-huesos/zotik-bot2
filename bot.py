@@ -442,6 +442,18 @@ def main():
     init_db()
 
     app = Application.builder().token(TOKEN).build()
+    app.post_init = start_web_server
+    app.post_shutdown = stop_web_server
+
+    application.bot_data["web_runner"] = runner
+    print(f"TohaPlay API запущен на порту {port}")
+
+
+async def stop_web_server(application):
+    runner = application.bot_data.get("web_runner")
+
+    if runner:
+        await runner.cleanup()
 
     app.add_handler(CommandHandler("start", start))
     app.add_handler(
