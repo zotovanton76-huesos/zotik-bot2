@@ -488,10 +488,10 @@ async def start_web_server(application):
         return web.Response(
             status=204,
             headers={
-                 "Access-Control-Allow-Origin":
-                     "https://zotovanton76-huesos.github.io",
-                 "Access-Control-Allow-Methods": "POST, OPTIONS",
-                 "Access-Control-Allow-Headers": "Content-Type"
+                "Access-Control-Allow-Origin":
+                    "https://zotovanton76-huesos.github.io",
+                "Access-Control-Allow-Methods": "POST, OPTIONS",
+                "Access-Control-Allow-Headers": "Content-Type"
            }
        )
    web_app.router.add_post(
