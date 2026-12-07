@@ -555,11 +555,11 @@ def verify_telegram_init_data(init_data):
             for key, value in sorted(data.items())
         )
 
-       secret_key = hmac.new(
-         TOKEN.encode(),
-         b"WebAppData",
-         hashlib.sha256
-       ).digest()
+        secret_key = hmac.new(
+          TOKEN.encode(),
+          b"WebAppData",
+          hashlib.sha256
+        ).digest()
 
         calculated_hash = hmac.new(
             secret_key,
