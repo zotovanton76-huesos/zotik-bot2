@@ -163,6 +163,115 @@ body {
   cursor: pointer;
 }
  </style>
+.topup-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.topup-content {
+  width: 100%;
+  max-width: 380px;
+  background: linear-gradient(145deg, #171329, #0c0d18);
+  border: 1px solid #7544c7;
+  border-radius: 22px;
+  padding: 25px 18px;
+  text-align: center;
+  box-shadow: 0 0 35px rgba(130, 75, 230, 0.3);
+  position: relative;
+}
+
+.topup-content h2 {
+  font-size: 19px;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.topup-content p {
+  color: #aaa2c5;
+  font-size: 13px;
+}
+
+.topup-close {
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+}
+
+.topup-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.topup-options button {
+  background: #211936;
+  border: 1px solid #6842a4;
+  border-radius: 13px;
+  padding: 17px;
+  color: white;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.topup-options button small {
+  display: block;
+  color: #b78aff;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.topup-options button.selected {
+  background: #6338a8;
+  border-color: #bd91ff;
+  box-shadow: 0 0 15px #7544c7;
+}
+
+#customTopUp {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border-radius: 11px;
+  border: 1px solid #6842a4;
+  background: #11101e;
+  color: white;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.topup-bonus {
+  background: #251c3c;
+  color: #c8a5ff;
+  padding: 13px;
+  border-radius: 11px;
+  font-size: 13px;
+  margin-bottom: 17px;
+}
+
+.topup-continue {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(90deg, #713bd0, #a15bea);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.topup-payment {
+  margin-top: 15px;
+}
 </head>
 <body>
 
