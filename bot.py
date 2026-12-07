@@ -400,3 +400,42 @@ def main():
 
 if __name__ == "__main__":
     main()
+async def topup_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    query = update.callback_query
+    await query.answer()
+
+    try:
+        amount = int(query.data.replace("topup_", ""))
+
+        if amount not in (5, 10, 25, 50):
+            return
+
+        invoice = await create_crypto_invoice(
+            query.from_user.id,
+            amount
+        )
+
+        save_payment(
+            invoice["invoice_id"],
+            query.from_user.id,
+            amount
+        )
+
+        keyboard = [[
+            InlineKeyboardButton(
+                "💎 Оплатить через CryptoBot",
+                url=invoice["bot_invoice_url"]
+            )
+        ]]
+
+        await query.message.reply_text(
+            f"💳 Счёт на {amount} USDT создан!\n"
+            "После оплаты баланс будет пополнен после проверки платежа.",
+            reply_markup=InlineKeyboardMarkup(keyboard)
+        )
+
+    except Exception as error:
+        print(f"Ошибка создания счёта: {error}")
+        await query.message.reply_text(
+            "Не удалось создать счёт. Попробуй позже."
+        )
