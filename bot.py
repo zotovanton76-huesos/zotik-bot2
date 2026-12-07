@@ -409,7 +409,23 @@ async def topup_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
 
 async def start_web_server(application):
-    web_app = web.Application()
+    @web.middleware
+    async def cors_middleware(request, handler):
+        response = await handler(request)
+
+        origin = request.headers.get("Origin")
+
+        if origin == "https://zotovanton76-huesos.github.io":
+            response.headers["Access-Control-Allow-Origin"] = origin
+            response.headers["Vary"] = "Origin"
+            response.headers["Access-Control-Allow-Methods"] = "POST, OPTIONS"
+            response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+
+        return response
+
+    web_app = web.Application(
+        middlewares=[cors_middleware]
+    )
 
     async def health(request):
         return web.json_response({
