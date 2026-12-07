@@ -83,6 +83,20 @@ async def check_crypto_invoice(invoice_id):
         return None
 
     return invoices[0]
+def save_payment(invoice_id, user_id, amount):
+    amount_cents = int(
+        (Decimal(str(amount)) * 100).quantize(Decimal("1"))
+    )
+
+    with sqlite3.connect(DATABASE) as conn:
+        conn.execute(
+            """
+            INSERT INTO payments
+            (invoice_id, user_id, amount_cents, status)
+            VALUES (?, ?, ?, 'pending')
+            """,
+            (str(invoice_id), user_id, amount_cents)
+        )
 CHANNEL = "@tohAa2280"
 
 WEB_APP_URL = "https://zotovanton76-huesos.github.io/zotik-bot2/"
