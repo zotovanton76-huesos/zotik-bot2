@@ -445,7 +445,7 @@ def main():
     app.post_init = start_web_server
     app.post_shutdown = stop_web_server
 
-    application.bot_data["web_runner"] = runner
+ 
     print(f"TohaPlay API запущен на порту {port}")
 
     app.add_handler(CommandHandler("start", start))
