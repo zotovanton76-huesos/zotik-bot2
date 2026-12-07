@@ -23,6 +23,8 @@ import secrets
 import re
 import json
 import aiohttp
+from aiohttp import web
+import threading
 from decimal import Decimal
 
 TOKEN = os.getenv("BOT_TOKEN")
@@ -402,6 +404,35 @@ async def topup_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await query.message.reply_text(
             "Не удалось создать счёт. Попробуй позже."
         )
+
+async def start_web_server(application):
+    web_app = web.Application()
+
+    async def health(request):
+        return web.json_response({
+            "status": "ok",
+            "app": "TohaPlay"
+        })
+
+    web_app.router.add_get("/health", health)
+
+    runner = web.AppRunner(web_app)
+    await runner.setup()
+
+    port = int(os.getenv("PORT", "8080"))
+
+    site = web.TCPSite(runner, "0.0.0.0", port)
+    await site.start()
+
+    application.bot_data["web_runner"] = runner
+    print(f"TohaPlay API запущен на порту {port}")
+
+
+async def stop_web_server(application):
+    runner = application.bot_data.get("web_runner")
+
+    if runner:
+        await runner.cleanup()
 
 
 def main():
