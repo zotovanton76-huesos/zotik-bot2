@@ -28,6 +28,35 @@ from decimal import Decimal
 TOKEN = os.getenv("BOT_TOKEN")
 CRYPTO_PAY_TOKEN = os.getenv("CRYPTO_PAY_TOKEN")
 CRYPTO_PAY_API = "https://pay.crypt.bot/api"
+async def create_crypto_invoice(user_id, amount):
+    if not CRYPTO_PAY_TOKEN:
+        raise RuntimeError("Не найден CRYPTO_PAY_TOKEN")
+
+    headers = {
+        "Crypto-Pay-API-Token": CRYPTO_PAY_TOKEN
+    }
+
+    data = {
+        "asset": "USDT",
+        "amount": str(amount),
+        "description": f"Пополнение TohaPlay, пользователь {user_id}",
+        "payload": str(user_id),
+        "allow_comments": False,
+        "allow_anonymous": False
+    }
+
+    async with aiohttp.ClientSession() as session:
+        async with session.post(
+            f"{CRYPTO_PAY_API}/createInvoice",
+            headers=headers,
+            json=data
+        ) as response:
+            result = await response.json()
+
+    if not result.get("ok"):
+        raise RuntimeError("CryptoBot не создал счёт")
+
+    return result["result"]
 CHANNEL = "@tohAa2280"
 
 WEB_APP_URL = "https://zotovanton76-huesos.github.io/zotik-bot2/"
