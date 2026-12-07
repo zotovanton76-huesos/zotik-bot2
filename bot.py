@@ -418,6 +418,94 @@ async def start_web_server(application):
         })
 
     web_app.router.add_get("/health", health)
+    async def create_invoice_api(request):
+        origin = request.headers.get("Origin", "")
+
+        if origin != "https://zotovanton76-huesos.github.io":
+            return web.json_response(
+                {"error": "Доступ запрещён"},
+                status=403
+            )
+
+        try:
+            payload = await request.json()
+
+            user_data = verify_telegram_init_data(
+                payload.get("initData", "")
+            )
+
+            if not user_data:
+                return web.json_response(
+                    {"error": "Проверка Telegram не пройдена"},
+                    status=401
+                )
+            user_id = int(user_data["id"])
+
+            amount = Decimal(str(payload.get("amount", "")))
+
+            if not amount.is_finite() or amount < 1 or amount > 500:
+                return web.json_response(
+                    {"error": "Сумма должна быть от 1 до 500 USDT"},
+                    status=400
+                )
+
+            if amount.as_tuple().exponent < -2:
+                return web.json_response(
+                    {"error": "Максимум два знака после запятой"},
+                    status=400
+                )
+            with sqlite3.connect(DATABASE) as conn:
+                user = conn.execute(
+                    "SELECT user_id FROM users WHERE user_id = ?",
+                    (user_id,)
+                ).fetchone()
+
+            if not user:
+                return web.json_response(
+                    {"error": "Сначала зарегистрируйся"},
+                    status=403
+                )
+
+            invoice = await create_crypto_invoice(user_id, amount)
+            save_payment(
+                invoice["invoice_id"],
+                user_id,
+                amount
+            )
+
+            return web.json_response({
+                "ok": True,
+                "invoice_url": invoice["bot_invoice_url"],
+                "invoice_id": invoice["invoice_id"]
+            })
+            except Exception as error:
+            print("Ошибка создания счёта:", error)
+            return web.json_response(
+                {"error": "Не удалось создать счёт"},
+                status=500
+            )
+    async def invoice_options(request):
+        return web.Response(
+            status=204,
+            headers={
+                 "Access-Control-Allow-Origin":
+                     "https://zotovanton76-huesos.github.io",
+                 "Access-Control-Allow-Methods": "POST, OPTIONS",
+                 "Access-Control-Allow-Headers": "Content-Type"
+           }
+       )
+   web_app.router.add_post(
+       "/api/create-invoice",
+       create_invoice_api
+   )
+
+   web_app.router.add_options(
+        "/api/create-invoice",
+        invoice_options
+   )
+
+                
+                
 
     runner = web.AppRunner(web_app)
     await runner.setup()
