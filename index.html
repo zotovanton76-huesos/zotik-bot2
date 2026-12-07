@@ -384,6 +384,7 @@ function selectTopUp(amount) {
 }
 
 async function continueTopUp() {
+  alert("Telegram initData: " + (tg.initData ? "ЕСТЬ" : "ПУСТО"));
   const custom = Number(document.getElementById("customTopUp").value);
   const amount = custom > 0 ? custom : selectedTopUp;
 
