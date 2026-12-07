@@ -264,6 +264,38 @@ function openSettings() {
   sendAction("open_settings");
 }
 </script>
+<div class="topup-modal" id="topupModal">
+  <div class="topup-content">
+    <button class="topup-close" onclick="closeTopUp()">✕</button>
+
+    <h2>💎 ПОПОЛНЕНИЕ БАЛАНСА</h2>
+    <p>Выбери сумму</p>
+
+    <div class="topup-options">
+      <button onclick="selectTopUp(5)"> $5 <small>+0%</small></button>
+      <button onclick="selectTopUp(10)"> $10 <small>+10%</small></button>
+      <button onclick="selectTopUp(25)"> $25 <small>+15%</small></button>
+      <button onclick="selectTopUp(50)"> $50 <small>+20%</small></button>
+    </div>
+
+    <input
+      id="customTopUp"
+      type="number"
+      placeholder="Своя сумма в USDT"
+      min="1"
+    >
+
+    <div class="topup-bonus">
+      🎁 Бонусы при каждом пополнении!
+    </div>
+
+    <button class="topup-continue" onclick="continueTopUp()">
+      Продолжить →
+    </button>
+
+    <p class="topup-payment">Оплата через CryptoBot · USDT</p>
+  </div>
+</div> 
 
 </body>
 </html>
