@@ -22,8 +22,12 @@ import hashlib
 import secrets
 import re
 import json
+import aiohttp
+from decimal import Decimal
 
 TOKEN = os.getenv("BOT_TOKEN")
+CRYPTO_PAY_TOKEN = os.getenv("CRYPTO_PAY_TOKEN")
+CRYPTO_PAY_API = "https://pay.crypt.bot/api"
 CHANNEL = "@tohAa2280"
 
 WEB_APP_URL = "https://zotovanton76-huesos.github.io/zotik-bot2/"
