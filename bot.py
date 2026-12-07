@@ -327,17 +327,40 @@ async def web_app_data(
     try:
         raw_data = update.effective_message.web_app_data.data
         data = json.loads(raw_data)
-        game = data.get("game", "неизвестная игра")
 
-        await update.effective_message.reply_text(
-            f"🎮 Ты выбрал: {game}!\n\n"
-            "Скоро здесь появятся турниры!"
-        )
+        action = data.get("action")
+
+        if action == "top_up":
+            keyboard = [
+                [
+                    InlineKeyboardButton("$5", callback_data="topup_5"),
+                    InlineKeyboardButton("$10", callback_data="topup_10")
+                ],
+                [
+                    InlineKeyboardButton("$25", callback_data="topup_25"),
+                    InlineKeyboardButton("$50", callback_data="topup_50")
+                ]
+            ]
+
+            await update.effective_message.reply_text(
+                "💎 Выбери сумму пополнения TohaPlay:",
+                reply_markup=InlineKeyboardMarkup(keyboard)
+            )
+            return
+
+        if action == "choose_game":
+            game = data.get("game", "неизвестная игра")
+
+            await update.effective_message.reply_text(
+                f"🎮 Ты выбрал: {game}!\n\n"
+                "Скоро здесь появятся турниры!"
+            )
+            return
 
     except Exception as error:
         print(f"Ошибка Web App: {error}")
         await update.effective_message.reply_text(
-            "Не удалось обработать выбор игры. Попробуй ещё раз."
+            "Не удалось обработать запрос. Попробуй ещё раз."
         )
 
 
