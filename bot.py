@@ -478,7 +478,7 @@ async def start_web_server(application):
                 "invoice_url": invoice["bot_invoice_url"],
                 "invoice_id": invoice["invoice_id"]
             })
-            except Exception as error:
+        except Exception as error:
             print("Ошибка создания счёта:", error)
             return web.json_response(
                 {"error": "Не удалось создать счёт"},
