@@ -37,7 +37,32 @@ def init_db():
                 user_id INTEGER PRIMARY KEY,
                 email TEXT UNIQUE,
                 nickname TEXT,
-                password_hash TEXT
+                password_hash TEXT,
+                balance_cents INTEGER NOT NULL DEFAULT 0
+            )
+        """)
+
+        columns = {
+            row[1] for row in conn.execute(
+                "PRAGMA table_info(users)"
+            ).fetchall()
+        }
+
+        if "balance_cents" not in columns:
+            conn.execute("""
+                ALTER TABLE users
+                ADD COLUMN balance_cents INTEGER NOT NULL DEFAULT 0
+            """)
+
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS payments (
+                invoice_id TEXT PRIMARY KEY,
+                user_id INTEGER NOT NULL,
+                amount_cents INTEGER NOT NULL,
+                status TEXT NOT NULL DEFAULT 'pending',
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                paid_at TEXT,
+                FOREIGN KEY (user_id) REFERENCES users(user_id)
             )
         """)
 
