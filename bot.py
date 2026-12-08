@@ -475,6 +475,30 @@ async def start_web_server(application):
     web_app = web.Application(
         middlewares=[cors_middleware]
     )
+    # Гарантируем наличие таблицы подтверждения почты
+    with sqlite3.connect(DATABASE) as conn:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS email_verifications (
+                user_id INTEGER PRIMARY KEY,
+                email TEXT NOT NULL,
+                code_hash TEXT NOT NULL,
+                expires_at INTEGER NOT NULL,
+                attempts INTEGER NOT NULL DEFAULT 0,
+                verified_at INTEGER
+            )
+        """)
+
+        columns = {
+            row[1] for row in conn.execute(
+                "PRAGMA table_info(email_verifications)"
+            ).fetchall()
+        }
+
+        if "verified_at" not in columns:
+            conn.execute("""
+                ALTER TABLE email_verifications
+                ADD COLUMN verified_at INTEGER
+            """)
 
     async def health(request):
         return web.json_response({
