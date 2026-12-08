@@ -157,15 +157,29 @@ def init_db():
                 ALTER TABLE users
                 ADD COLUMN balance_cents INTEGER NOT NULL DEFAULT 0
             """)
-            conn.execute("""
+
+        conn.execute("""
             CREATE TABLE IF NOT EXISTS email_verifications (
                 user_id INTEGER PRIMARY KEY,
                 email TEXT NOT NULL,
                 code_hash TEXT NOT NULL,
                 expires_at INTEGER NOT NULL,
-                attempts INTEGER NOT NULL DEFAULT 0
+                attempts INTEGER NOT NULL DEFAULT 0,
+                verified_at INTEGER
             )
         """)
+
+        verification_columns = {
+            row[1] for row in conn.execute(
+                "PRAGMA table_info(email_verifications)"
+            ).fetchall()
+        }
+
+        if "verified_at" not in verification_columns:
+            conn.execute("""
+                ALTER TABLE email_verifications
+                ADD COLUMN verified_at INTEGER
+            """)
 
         conn.execute("""
             CREATE TABLE IF NOT EXISTS payments (
