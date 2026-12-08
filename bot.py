@@ -562,8 +562,8 @@ def verify_telegram_init_data(init_data):
         )
 
         secret_key = hmac.new(
-          TOKEN.encode(),
           b"WebAppData",
+          TOKEN.encode(),
           hashlib.sha256
         ).digest()
 
