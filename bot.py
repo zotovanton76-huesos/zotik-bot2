@@ -547,9 +547,17 @@ async def start_web_server(application):
 
     web_app.router.add_get("/health", health)
     web_app.router.add_post(
+    "/api/send-email-code",
+    send_email_code_api
+)
+    web_app.router.add_post(
         "/api/account-status",
         account_status
     )
+    web_app.router.add_options(
+    "/api/send-email-code",
+    invoice_options
+)
     async def send_email_code_api(request):
         try:
             payload = await request.json()
@@ -615,6 +623,97 @@ async def start_web_server(application):
             print("Ошибка отправки кода:", repr(error))
             return web.json_response(
                 {"error": "Не удалось отправить код"},
+                status=500
+            )
+async def verify_email_code_api(request):
+        try:
+            payload = await request.json()
+
+            user_data = verify_telegram_init_data(
+                payload.get("initData", "")
+            )
+
+            if not user_data:
+                return web.json_response(
+                    {"error": "Ошибка авторизации Telegram"},
+                    status=401
+                )
+
+            user_id = int(user_data["id"])
+            email = payload.get("email", "").strip().lower()
+            code = payload.get("code", "").strip()
+
+            if len(code) != 6 or not code.isdigit():
+                return web.json_response(
+                    {"error": "Введите шестизначный код"},
+                    status=400
+                )
+
+            with sqlite3.connect(DATABASE) as conn:
+                row = conn.execute("""
+                    SELECT email, code_hash, expires_at, attempts
+                    FROM email_verifications
+                    WHERE user_id = ?
+                """, (user_id,)).fetchone()
+
+                if not row:
+                    return web.json_response(
+                        {"error": "Сначала запросите код"},
+                        status=400
+                    )
+
+                saved_email, saved_hash, expires_at, attempts = row
+and if saved_email != email:
+                    return web.json_response(
+                        {"error": "Email не совпадает"},
+                        status=400
+                    )
+
+                if int(time.time()) > expires_at:
+                    return web.json_response(
+                        {"error": "Срок действия кода истёк"},
+                        status=400
+                    )
+
+                if attempts >= 5:
+                    return web.json_response(
+                        {"error": "Слишком много попыток"},
+                        status=429
+                    )
+
+                entered_hash = hashlib.sha256(
+                    code.encode()
+                ).hexdigest()
+
+                if not hmac.compare_digest(
+                    entered_hash, saved_hash
+                ):
+                    conn.execute("""
+                        UPDATE email_verifications
+                        SET attempts = attempts + 1
+                        WHERE user_id = ?
+                    """, (user_id,))
+
+                    return web.json_response(
+                        {"error": "Неверный код"},
+                        status=400
+                    )
+
+                conn.execute("""
+                    UPDATE email_verifications
+                    SET verified_at = ?
+                    WHERE user_id = ?
+                """, (int(time.time()), user_id))
+
+            return web.json_response({
+                "success": True,
+                "message": "Email подтверждён"
+            })
+
+        except Exception as error:
+            print("Ошибка проверки кода:", repr(error))
+            return web.json_response(
+                {"error": "Ошибка сервера"},
                 status=500
             )
     async def create_invoice_api(request):
