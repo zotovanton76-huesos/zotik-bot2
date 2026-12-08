@@ -541,6 +541,10 @@ def verify_telegram_init_data(init_data):
 
     try:
         data = dict(parse_qsl(init_data))
+        print("INITDATA LENGTH:", len(init_data))
+        print("INITDATA FIELDS:", sorted(data.keys()))
+        print("HASH PRESENT:", bool(data.get("hash")))
+        print("AUTH DATE:", data.get("auth_date"))
         received_hash = data.pop("hash", None)
 
         if not received_hash:
