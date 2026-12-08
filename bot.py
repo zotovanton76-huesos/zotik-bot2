@@ -157,6 +157,7 @@ def init_db():
                 ALTER TABLE users
                 ADD COLUMN balance_cents INTEGER NOT NULL DEFAULT 0
             """)
+
         conn.execute("""
             CREATE TABLE IF NOT EXISTS email_verifications (
                 user_id INTEGER PRIMARY KEY,
@@ -165,32 +166,32 @@ def init_db():
                 expires_at INTEGER NOT NULL,
                 attempts INTEGER NOT NULL DEFAULT 0,
                 verified_at INTEGER
-           )
-       """)
+            )
+        """)
 
-       verification_columns = {
-           row[1] for row in conn.execute(
-               "PRAGMA table_info(email_verifications)"
-           ).fetchall()
-       }
+        verification_columns = {
+            row[1] for row in conn.execute(
+                "PRAGMA table_info(email_verifications)"
+            ).fetchall()
+        }
 
-       if "verified_at" not in verification_columns:
+        if "verified_at" not in verification_columns:
             conn.execute("""
                 ALTER TABLE email_verifications
                 ADD COLUMN verified_at INTEGER
             """)
 
-       conn.execute("""
-           CREATE TABLE IF NOT EXISTS payments (
-               invoice_id TEXT PRIMARY KEY,
-               user_id INTEGER NOT NULL,
-               amount_cents INTEGER NOT NULL,
-               status TEXT NOT NULL DEFAULT 'pending',
-               created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-               paid_at TEXT,
-               FOREIGN KEY (user_id) REFERENCES users(user_id)
-           )
-       """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS payments (
+                invoice_id TEXT PRIMARY KEY,
+                user_id INTEGER NOT NULL,
+                amount_cents INTEGER NOT NULL,
+                status TEXT NOT NULL DEFAULT 'pending',
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                paid_at TEXT,
+                FOREIGN KEY (user_id) REFERENCES users(user_id)
+            )
+        """)
 
 
 def get_user(user_id):
