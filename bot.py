@@ -159,13 +159,13 @@ def init_db():
             """)
 
         conn.execute("""
-            CREATE TABLE IF NOT EXISTS email_verifications (
-                user_id INTEGER PRIMARY KEY,
-                email TEXT NOT NULL,
-                code_hash TEXT NOT NULL,
-                expires_at INTEGER NOT NULL,
-                attempts INTEGER NOT NULL DEFAULT 0,
-                verified_at INTEGER
+        CREATE TABLE IF NOT EXISTS email_verifications (
+        user_id INTEGER PRIMARY KEY,
+        email TEXT NOT NULL,
+        code_hash TEXT NOT NULL,
+        expires_at INTEGER NOT NULL,
+        attempts INTEGER NOT NULL DEFAULT 0,
+        verified_at INTEGER
             )
         """)
 
