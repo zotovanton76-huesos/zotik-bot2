@@ -505,8 +505,51 @@ async def start_web_server(application):
             "status": "ok",
             "app": "TohaPlay"
         })
+    async def account_status(request):
+        if request.headers.get("Origin", "") != "https://zotovanton76-huesos.github.io":
+            return web.json_response(
+                {"error": "Доступ запрещён"},
+                status=403
+            )
+
+        try:
+            payload = await request.json()
+
+            user_data = verify_telegram_init_data(
+                payload.get("initData", "")
+            )
+
+            if not user_data:
+                return web.json_response(
+                    {"error": "Проверка Telegram не пройдена"},
+                    status=401
+                )
+
+            user_id = int(user_data["id"])
+
+            with sqlite3.connect(DATABASE) as conn:
+                user = conn.execute(
+                    "SELECT nickname FROM users WHERE user_id = ?",
+                    (user_id,)
+                ).fetchone()
+
+            return web.json_response({
+                "registered": bool(user),
+                "nickname": user[0] if user else None
+            })
+
+        except Exception as error:
+            print("Ошибка проверки аккаунта:", repr(error))
+            return web.json_response(
+                {"error": "Ошибка сервера"},
+                status=500
+            )
 
     web_app.router.add_get("/health", health)
+    web_app.router.add_post(
+        "/api/account-status",
+        account_status
+    )
     async def create_invoice_api(request):
         origin = request.headers.get("Origin", "")
 
