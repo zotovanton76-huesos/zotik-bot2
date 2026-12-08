@@ -157,7 +157,6 @@ def init_db():
                 ALTER TABLE users
                 ADD COLUMN balance_cents INTEGER NOT NULL DEFAULT 0
             """)
-
         conn.execute("""
             CREATE TABLE IF NOT EXISTS email_verifications (
                 user_id INTEGER PRIMARY KEY,
