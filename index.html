@@ -340,7 +340,10 @@ body {
 <script>
 const tg = window.Telegram.WebApp;
 
-alert("initData: " + (tg.initData ? "ЕСТЬ" : "ПУСТО"));
+const tg = window.Telegram.WebApp;
+
+tg.ready();
+tg.expand();
 
 tg.ready();
 tg.expand();
