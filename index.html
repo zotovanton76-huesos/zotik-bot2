@@ -367,16 +367,16 @@ function closeTopUp() {
   document.getElementById("topupModal").style.display = "none";
 }
 
-function selectTopUp(amount) {
+function selectTopUp(amount, button) {
   selectedTopUp = amount;
 
   document.getElementById("customTopUp").value = "";
 
-  document.querySelectorAll(".topup-options button").forEach(button => {
-    button.classList.remove("selected");
+  document.querySelectorAll(".topup-options button").forEach(btn => {
+    btn.classList.remove("selected");
   });
 
-  event.currentTarget.classList.add("selected");
+  button.classList.add("selected");
 }
 
 async function continueTopUp() {
@@ -437,11 +437,11 @@ function openSettings() {
     <p>Выбери сумму</p>
 
     <div class="topup-options">
-      <button onclick="selectTopUp(5)"> $5 <small>+0%</small></button>
-      <button onclick="selectTopUp(10)"> $10 <small>+10%</small></button>
-      <button onclick="selectTopUp(25)"> $25 <small>+15%</small></button>
-      <button onclick="selectTopUp(50)"> $50 <small>+20%</small></button>
-    </div>
+      <button onclick="selectTopUp(5, this)">$5</button>
+      <button onclick="selectTopUp(10, this)">$10</button>
+      <button onclick="selectTopUp(25, this)">$25</button>
+      <button onclick="selectTopUp(50, this)">$50</button>
+   </div>
 
     <input
       id="customTopUp"
