@@ -29,6 +29,9 @@ import hmac
 import time
 from urllib.parse import parse_qsl
 from decimal import Decimal
+import smtplib
+from email.message import EmailMessage
+import asyncio
 
 TOKEN = os.getenv("BOT_TOKEN")
 CRYPTO_PAY_TOKEN = os.getenv("CRYPTO_PAY_TOKEN")
@@ -106,7 +109,30 @@ CHANNEL = "@tohAa2280"
 
 WEB_APP_URL = "https://zotovanton76-huesos.github.io/zotik-bot2/"
 DATABASE = os.getenv("DATABASE_PATH", "game_arena.db")
+EMAIL_ADDRESS = os.getenv("EMAIL_ADDRESS")
+EMAIL_APP_PASSWORD = os.getenv("EMAIL_APP_PASSWORD")
 
+
+def send_verification_email(email, code):
+    msg = EmailMessage()
+    msg["Subject"] = "Код регистрации TohaPlay"
+    msg["From"] = EMAIL_ADDRESS
+    msg["To"] = email
+
+    msg.set_content(
+        f"""
+Добро пожаловать в TohaPlay!
+
+Твой код подтверждения: {code}
+
+Код действует 10 минут.
+Если ты не регистрировался, просто проигнорируй это письмо.
+"""
+    )
+
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
+        smtp.login(EMAIL_ADDRESS, EMAIL_APP_PASSWORD)
+        smtp.send_message(msg)
 
 def init_db():
     with sqlite3.connect(DATABASE) as conn:
@@ -131,6 +157,15 @@ def init_db():
                 ALTER TABLE users
                 ADD COLUMN balance_cents INTEGER NOT NULL DEFAULT 0
             """)
+            conn.execute("""
+            CREATE TABLE IF NOT EXISTS email_verifications (
+                user_id INTEGER PRIMARY KEY,
+                email TEXT NOT NULL,
+                code_hash TEXT NOT NULL,
+                expires_at INTEGER NOT NULL,
+                attempts INTEGER NOT NULL DEFAULT 0
+            )
+        """)
 
         conn.execute("""
             CREATE TABLE IF NOT EXISTS payments (
