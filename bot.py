@@ -544,8 +544,8 @@ def verify_telegram_init_data(init_data):
         received_hash = data.pop("hash", None)
 
        if not received_hash:
-          print("INITDATA ERROR: HASH MISSING")
-          return None
+           print("INITDATA ERROR: HASH MISSING")
+           return None
 
         auth_date = int(data.get("auth_date", "0"))
 
