@@ -551,6 +551,15 @@ async def start_web_server(application):
     send_email_code_api
 )
     web_app.router.add_post(
+    "/api/verify-email-code",
+    verify_email_code_api
+)
+
+web_app.router.add_options(
+    "/api/verify-email-code",
+    invoice_options
+)
+    web_app.router.add_post(
         "/api/account-status",
         account_status
     )
@@ -712,6 +721,110 @@ and if saved_email != email:
 
         except Exception as error:
             print("Ошибка проверки кода:", repr(error))
+            return web.json_response(
+                {"error": "Ошибка сервера"},
+                status=500
+            )
+async def register_account_api(request):
+        try:
+            if request.headers.get("Origin", "") != "https://zotovanton76-huesos.github.io":
+                return web.json_response(
+                    {"error": "Доступ запрещён"},
+                    status=403
+                )
+
+            payload = await request.json()
+
+            user_data = verify_telegram_init_data(
+                payload.get("initData", "")
+            )
+
+            if not user_data:
+                return web.json_response(
+                    {"error": "Ошибка авторизации Telegram"},
+                    status=401
+                )
+
+            user_id = int(user_data["id"])
+            email = payload.get("email", "").strip().lower()
+            nickname = payload.get("nickname", "").strip()
+            password = payload.get("password", "")
+
+            if len(nickname) < 3 or len(nickname) > 20:
+                return web.json_response(
+                    {"error": "Никнейм должен быть от 3 до 20 символов"},
+                    status=400
+                )
+
+            if len(password) < 8 or len(password) > 128:
+                return web.json_response(
+                    {"error": "Пароль должен быть от 8 до 128 символов"},
+                    status=400
+                )
+                with sqlite3.connect(DATABASE) as conn:
+                user = conn.execute(
+                    "SELECT user_id FROM users WHERE user_id = ?",
+                    (user_id,)
+                ).fetchone()
+
+                if user:
+                    return web.json_response(
+                        {"error": "Аккаунт уже зарегистрирован"},
+                        status=409
+                    )
+
+                verification = conn.execute("""
+                    SELECT email, expires_at, verified_at
+                    FROM email_verifications
+                    WHERE user_id = ?
+                """, (user_id,)).fetchone()
+
+                if not verification:
+                    return web.json_response(
+                        {"error": "Сначала подтверди почту"},
+                        status=400
+                    )
+
+                saved_email, expires_at, verified_at = verification
+
+                if (
+                    saved_email != email
+                    or not verified_at
+                    or int(time.time()) > expires_at
+                ):
+                    return web.json_response(
+                        {"error": "Подтверждение почты недействительно"},
+                        status=400
+                    )
+                    password_hash = hash_password(password)
+
+            saved = save_user(
+                user_id,
+                email,
+                nickname,
+                password_hash
+            )
+
+            if not saved:
+                return web.json_response(
+                    {"error": "Эта почта уже используется"},
+                    status=409
+                )
+
+            with sqlite3.connect(DATABASE) as conn:
+                conn.execute(
+                    "DELETE FROM email_verifications WHERE user_id = ?",
+                    (user_id,)
+                )
+
+            return web.json_response({
+                "success": True,
+                "message": "Регистрация завершена",
+                "nickname": nickname
+            })
+
+        except Exception as error:
+            print("Ошибка регистрации:", repr(error))
             return web.json_response(
                 {"error": "Ошибка сервера"},
                 status=500
