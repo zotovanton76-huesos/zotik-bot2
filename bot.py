@@ -546,27 +546,12 @@ async def start_web_server(application):
             )
 
     web_app.router.add_get("/health", health)
-    web_app.router.add_post(
-    "/api/send-email-code",
-    send_email_code_api
-)
-    web_app.router.add_post(
-    "/api/verify-email-code",
-    verify_email_code_api
-)
 
-    web_app.router.add_options(
-    "/api/verify-email-code",
-    invoice_options
-)
     web_app.router.add_post(
     "/api/account-status",
     account_status 
 )
-    web_app.router.add_options(
-    "/api/send-email-code",
-    invoice_options
-)
+
     
  async def send_email_code_api(request):
      try:
