@@ -894,17 +894,19 @@ async def invoice_options(request):
                     "https://zotovanton76-huesos.github.io",
                 "Access-Control-Allow-Methods": "POST, OPTIONS",
                 "Access-Control-Allow-Headers": "Content-Type"
-           }
-       )
+            }
+        )
+
     web_app.router.add_post(
         "/api/create-invoice",
         create_invoice_api
     )
 
     web_app.router.add_options(
-         "/api/create-invoice",
-         invoice_options
-    )  
+        "/api/create-invoice",
+        invoice_options
+    )
+
     web_app.router.add_post(
         "/api/send-email-code",
         send_email_code_api
@@ -925,9 +927,6 @@ async def invoice_options(request):
         invoice_options
     )
 
-                
-                
-
     runner = web.AppRunner(web_app)
     await runner.setup()
 
@@ -938,6 +937,8 @@ async def invoice_options(request):
 
     application.bot_data["web_runner"] = runner
     print(f"TohaPlay API запущен на порту {port}")
+
+
 
 def verify_telegram_init_data(init_data):
     if not init_data or not TOKEN:
