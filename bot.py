@@ -902,27 +902,27 @@ async def invoice_options(request):
         create_invoice_api
     )
 
-    web_app.router.add_options(
+        web_app.router.add_options(
         "/api/create-invoice",
         invoice_options
     )
 
-    web_app.router.add_post(
+        web_app.router.add_post(
         "/api/send-email-code",
         send_email_code_api
     )
 
-    web_app.router.add_options(
+        web_app.router.add_options(
         "/api/send-email-code",
          invoice_options
     )
 
-    web_app.router.add_post(
+        web_app.router.add_post(
         "/api/verify-email-code",
          verify_email_code_api
     )
 
-    web_app.router.add_options(
+        web_app.router.add_options(
         "/api/verify-email-code",
          invoice_options
     )
