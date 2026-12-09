@@ -555,19 +555,20 @@ async def start_web_server(application):
     verify_email_code_api
 )
 
-web_app.router.add_options(
+    web_app.router.add_options(
     "/api/verify-email-code",
     invoice_options
 )
     web_app.router.add_post(
-        "/api/account-status",
-        account_status
-    )
+    "/api/account-status",
+    account_status 
+)
     web_app.router.add_options(
     "/api/send-email-code",
     invoice_options
 )
-    async def send_email_code_api(request):
+    
+ async def send_email_code_api(request):
         try:
             payload = await request.json()
 
