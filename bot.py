@@ -569,18 +569,18 @@ async def start_web_server(application):
 )
     
  async def send_email_code_api(request):
-        try:
-            payload = await request.json()
+     try:
+         payload = await request.json()
 
-            user_data = verify_telegram_init_data(
+         user_data = verify_telegram_init_data(
                 payload.get("initData", "")
-            )
+         )
 
-            if not user_data:
-                return web.json_response(
-                    {"error": "Ошибка авторизации Telegram"},
-                    status=401
-                )
+         if not user_data:
+              return web.json_response(
+               {"error": "Ошибка авторизации Telegram"},
+               status=401
+               )
 
             user_id = int(user_data["id"])
             email = payload.get("email", "").strip().lower()
