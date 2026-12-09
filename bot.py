@@ -820,7 +820,7 @@ async def register_account_api(request):
                 {"error": "Ошибка сервера"},
                 status=500
             )
-    async def create_invoice_api(request):
+async def create_invoice_api(request):
         origin = request.headers.get("Origin", "")
 
         if origin != "https://zotovanton76-huesos.github.io":
