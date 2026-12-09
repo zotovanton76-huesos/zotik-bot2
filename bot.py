@@ -552,74 +552,79 @@ async def start_web_server(application):
     account_status 
 )
 
-    
 async def send_email_code_api(request):
     try:
         payload = await request.json()
 
         user_data = verify_telegram_init_data(
-                payload.get("initData", "")
+            payload.get("initData", "")
         )
 
         if not user_data:
-             return web.json_response(
-             {"error": "Ошибка авторизации Telegram"},
-             status=401
-             )
+            return web.json_response(
+                {"error": "Ошибка авторизации Telegram"},
+                status=401
+            )
 
-             user_id = int(user_data["id"])
-             email = payload.get("email", "").strip().lower()
+        user_id = int(user_data["id"])
+        email = payload.get("email", "").strip().lower()
 
-             if "@" not in email or "." not in email:
-                 return web.json_response(
-                     {"error": "Введите правильный email"},
-                     status=400
-                 )
+        if not email or not re.fullmatch(
+            r"[^@\s]+@[^@\s]+\.[^@\s]+",
+            email
+        ):
+            return web.json_response(
+                {"error": "Введите правильный email"},
+                status=400
+            )
 
-             with sqlite3.connect(DATABASE) as conn:
-                 existing = conn.execute(
-                     "SELECT user_id FROM users WHERE email = ?",
-                     (email,)
-                 ).fetchone()
+        with sqlite3.connect(DATABASE) as conn:
+            existing = conn.execute(
+                "SELECT user_id FROM users WHERE email = ?",
+                (email,)
+            ).fetchone()
 
-                 if existing:
-                     return web.json_response(
-                         {"error": "Эта почта уже зарегистрирована"},
-                         status=409
-                     )
-                     code = str(secrets.randbelow(900000) + 100000)
-                 code_hash = hashlib.sha256(
-                     code.encode()
-                 ).hexdigest()
+            if existing:
+                return web.json_response(
+                    {"error": "Эта почта уже зарегистрирована"},
+                    status=409
+                )
 
-                 conn.execute("""
-                     INSERT OR REPLACE INTO email_verifications
-                     (user_id, email, code_hash, expires_at, attempts, verified_at)
-                     VALUES (?, ?, ?, ?, 0, NULL)
-                 """, (
-                     user_id,
-                     email,
-                     code_hash,
-                     int(time.time()) + 600
-                 ))
+            code = str(secrets.randbelow(900000) + 100000)
 
-             await asyncio.to_thread(
-                 send_verification_email,
-                 email,
-                 code
-             )
+            code_hash = hashlib.sha256(
+                code.encode()
+            ).hexdigest()
 
-             return web.json_response({
-                 "success": True,
-                 "message": "Код отправлен на почту"
-             })
+            conn.execute("""
+                INSERT OR REPLACE INTO email_verifications
+                (user_id, email, code_hash, expires_at, attempts, verified_at)
+                VALUES (?, ?, ?, ?, 0, NULL)
+            """, (
+                user_id,
+                email,
+                code_hash,
+                int(time.time()) + 600
+            ))
 
-         except Exception as error:
-             print("Ошибка отправки кода:", repr(error))
-             return web.json_response(
-                 {"error": "Не удалось отправить код"},
-                 status=500
-             )
+        await asyncio.to_thread(
+            send_verification_email,
+            email,
+            code
+        )
+
+        return web.json_response({
+            "success": True,
+            "message": "Код отправлен на почту"
+        })
+
+    except Exception as error:
+        print("Ошибка отправки кода:", repr(error))
+        return web.json_response(
+            {"error": "Не удалось отправить код"},
+            status=500
+        )
+
 async def verify_email_code_api(request):
         try:
             payload = await request.json()
