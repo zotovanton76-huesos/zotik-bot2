@@ -897,7 +897,7 @@ async def invoice_options(request):
             }
         )
 
-      web_app.router.add_post(
+ web_app.router.add_post(
         "/api/create-invoice",
         create_invoice_api
     )
