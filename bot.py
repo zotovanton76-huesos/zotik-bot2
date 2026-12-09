@@ -928,7 +928,7 @@ web_app.router.add_options(
 )
 
 runner = web.AppRunner(web_app)
- await runner.setup()
+await runner.setup()
 
 port = int(os.getenv("PORT", "8080"))
 
