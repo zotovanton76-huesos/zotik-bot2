@@ -615,10 +615,10 @@ async def send_email_code_api(request):
              })
 
              except Exception as error:
-             print("Ошибка отправки кода:", repr(error))
-             return web.json_response(
-                 {"error": "Не удалось отправить код"},
-                 status=500
+                 print("Ошибка отправки кода:", repr(error))
+                 return web.json_response(
+                     {"error": "Не удалось отправить код"},
+                     status=500
              )
 async def verify_email_code_api(request):
         try:
