@@ -614,12 +614,12 @@ async def send_email_code_api(request):
                  "message": "Код отправлен на почту"
              })
 
-            except Exception as error:
-            print("Ошибка отправки кода:", repr(error))
-            return web.json_response(
-                {"error": "Не удалось отправить код"},
-                status=500
-            )
+             except Exception as error:
+             print("Ошибка отправки кода:", repr(error))
+             return web.json_response(
+                 {"error": "Не удалось отправить код"},
+                 status=500
+             )
 async def verify_email_code_api(request):
         try:
             payload = await request.json()
