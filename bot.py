@@ -927,16 +927,16 @@ async def invoice_options(request):
          invoice_options
     )
 
-    runner = web.AppRunner(web_app)
-    await runner.setup()
+        runner = web.AppRunner(web_app)
+        await runner.setup()
 
-    port = int(os.getenv("PORT", "8080"))
+        port = int(os.getenv("PORT", "8080"))
 
-    site = web.TCPSite(runner, "0.0.0.0", port)
-    await site.start()
+        site = web.TCPSite(runner, "0.0.0.0", port)
+        await site.start()
 
-    application.bot_data["web_runner"] = runner
-    print(f"TohaPlay API запущен на порту {port}")
+        application.bot_data["web_runner"] = runner
+        print(f"TohaPlay API запущен на порту {port}")
 
 
 
