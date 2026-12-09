@@ -753,7 +753,7 @@ async def register_account_api(request):
                     status=400
                 )
                 with sqlite3.connect(DATABASE) as conn:
-                user = conn.execute(
+                    user = conn.execute(
                     "SELECT user_id FROM users WHERE user_id = ?",
                     (user_id,)
                 ).fetchone()
