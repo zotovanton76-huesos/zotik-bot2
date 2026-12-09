@@ -886,7 +886,7 @@ async def create_invoice_api(request):
                 {"error": "Не удалось создать счёт"},
                 status=500
             )
-    async def invoice_options(request):
+async def invoice_options(request):
         return web.Response(
             status=204,
             headers={
