@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -5,462 +6,487 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZOTIK PLAY</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <style>
-* {
-  box-sizing: border-box;
+:root {
+  --bg:#08070d;
+  --panel:#12101c;
+  --panel2:#1b1728;
+  --purple:#9147ff;
+  --purple2:#b47aff;
+  --text:#fff;
+  --muted:#aaa3b8;
+  --border:#302642;
+  --green:#35d49a;
 }
-
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  padding: 18px 15px 30px;
-  background: #080914;
-  color: white;
-  font-family: Arial, sans-serif;
+  margin:0;
+  background:radial-gradient(circle at top,#211333 0,#08070d 45%);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
 }
-
-.header {
-  text-align: center;
-  margin: 12px 0 22px;
+button,input,select,textarea {font:inherit}
+button {
+  border:0;
+  cursor:pointer;
+  color:white;
+  border-radius:12px;
+  padding:13px 16px;
+  background:linear-gradient(135deg,#9147ff,#6725c9);
+  font-weight:700;
 }
-
-.logo {
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: 2px;
+button:disabled {opacity:.5;cursor:not-allowed}
+input,select,textarea {
+  width:100%;
+  background:#0c0a12;
+  border:1px solid var(--border);
+  color:white;
+  border-radius:11px;
+  padding:14px;
+  outline:none;
+  margin:7px 0;
 }
-
-.logo span {
-  color: #a477ff;
+input:focus,select:focus,textarea:focus {border-color:var(--purple)}
+.wrap {max-width:620px;margin:auto;padding:18px 15px 45px}
+header {display:flex;align-items:center;justify-content:space-between;margin:8px 0 22px}
+.logo {font-size:24px;font-weight:900;letter-spacing:1px}
+.logo span {color:var(--purple2)}
+.small {color:var(--muted);font-size:13px}
+.card {
+  background:linear-gradient(145deg,#191426,#100e18);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:17px;
+  margin:13px 0;
+  box-shadow:0 8px 30px #0004;
 }
-
-.sub {
-  color: #85839c;
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-top: 6px;
+.balance {display:flex;justify-content:space-between;align-items:center}
+.amount {font-size:29px;font-weight:900;margin-top:6px}
+.plus {width:44px;height:44px;font-size:24px;padding:0}
+h2 {font-size:19px;margin:22px 0 12px}
+h3 {margin:5px 0 8px}
+.grid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game {
+  min-height:120px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:linear-gradient(145deg,#211832,#110e19);
+  border:1px solid #392750;
+  border-radius:17px;
+  padding:16px;
+  cursor:pointer;
 }
-
-.balance {
-  background: linear-gradient(120deg, #21163c, #15172b);
-  border: 1px solid #54358a;
-  border-radius: 15px;
-  padding: 14px 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24px;
-  cursor: pointer;
+.game:active {transform:scale(.98)}
+.game-icon {font-size:30px}
+.game-name {font-weight:900;font-size:16px}
+.game-desc {font-size:12px;color:var(--muted);margin-top:5px}
+.nav {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}
+.nav button {font-size:12px;padding:12px 5px;background:#20182e;border:1px solid var(--border)}
+.primary {width:100%;margin-top:10px}
+.secondary {background:#272033;border:1px solid var(--border)}
+.hidden {display:none!important}
+.row {display:flex;gap:9px;align-items:center}
+.row>* {flex:1}
+.mode,.tournament {
+  padding:15px;
+  border-radius:13px;
+  border:1px solid var(--border);
+  background:#171321;
+  margin:9px 0;
 }
-
-.balance-label {
-  color: #aaa2c5;
-  font-size: 12px;
-}
-
-.balance-value {
-  font-size: 21px;
-  font-weight: bold;
-  margin-top: 5px;
-}
-
-.add-money {
-  background: #8655e8;
-  padding: 10px 13px;
-  border-radius: 10px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.section-title {
-  font-size: 17px;
-  font-weight: bold;
-  margin: 0 0 13px;
-}
-
-.games {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 11px;
-}
- .game {
-  background: #151629;
-  border: 1px solid #30264c;
-  border-radius: 13px;
-  overflow: hidden;
-  cursor: pointer;
-}
-
-.art {
-  height: 105px;
-  overflow: hidden;
-}
-
-.art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.game-name {
-  padding: 11px 5px;
-  text-align: center;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-.streams {
-  margin-top: 23px;
-  padding: 17px;
-  border-radius: 15px;
-  border: 1px solid #56318b;
-  background: linear-gradient(120deg, #25133e, #151629);
-  cursor: pointer;
-}
-
-.stream-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.stream-title {
-  font-size: 16px;
-  font-weight: bold;
-}
-
-.live {
-  color: white;
-  background: #e23b59;
-  border-radius: 6px;
-  padding: 5px 8px;
-  font-size: 10px;
-  font-weight: bold;
-}
-
-.stream-description {
-  color: #aaa2bd;
-  font-size: 11px;
-  margin-top: 9px;
-}
-
-.bottom {
-  display: flex;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.bottom button {
-  flex: 1;
-  padding: 13px 5px;
-  background: #17182b;
-  border: 1px solid #30264c;
-  border-radius: 11px;
-  color: white;
-  font-size: 12px;
-  cursor: pointer;
-}
-.topup-modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  background: rgba(0, 0, 0, 0.85);
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-} 
-
-.topup-content {
-  width: 100%;
-  max-width: 380px;
-  background: linear-gradient(145deg, #171329, #0c0d18);
-  border: 1px solid #7544c7;
-  border-radius: 22px;
-  padding: 25px 18px;
-  text-align: center;
-  box-shadow: 0 0 35px rgba(130, 75, 230, 0.3);
-  position: relative;
-}
-
-.topup-content h2 {
-  font-size: 19px;
-  color: white;
-  margin-bottom: 10px;
-}
-
-.topup-content p {
-  color: #aaa2c5;
-  font-size: 13px;
-}
-
-.topup-close {
-  position: absolute;
-  right: 15px;
-  top: 12px;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 20px;
-}
-
-.topup-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 22px 0;
-}
-
-.topup-options button {
-  background: #211936;
-  border: 1px solid #6842a4;
-  border-radius: 13px;
-  padding: 17px;
-  color: white;
-  font-size: 21px;
-  font-weight: bold;
-}
-
-.topup-options button small {
-  display: block;
-  color: #b78aff;
-  font-size: 12px;
-  margin-top: 5px;
-}
-
-.topup-options button.selected {
-  background: #6338a8;
-  border-color: #bd91ff;
-  box-shadow: 0 0 15px #7544c7;
-}
-
-#customTopUp {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 14px;
-  border-radius: 11px;
-  border: 1px solid #6842a4;
-  background: #11101e;
-  color: white;
-  font-size: 15px;
-  margin-bottom: 15px;
-}
-
-.topup-bonus {
-  background: #251c3c;
-  color: #c8a5ff;
-  padding: 13px;
-  border-radius: 11px;
-  font-size: 13px;
-  margin-bottom: 17px;
-}
-
-.topup-continue {
-  width: 100%;
-  padding: 15px;
-  background: linear-gradient(90deg, #713bd0, #a15bea);
-  color: white;
-  border: none;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: bold;
-}
-
-.topup-payment {
-  margin-top: 15px;
-} </style>
+.mode {cursor:pointer}
+.mode.selected {border-color:var(--purple);background:#28183d}
+.tag {font-size:11px;color:var(--purple2)}
+.notice {padding:12px;border-radius:11px;background:#241a32;color:#d8c5f6;font-size:13px;margin:10px 0}
+.error {color:#ff7777;font-size:13px;margin-top:8px}
+.success {color:var(--green);font-size:13px;margin-top:8px}
+.back {background:transparent;color:var(--purple2);padding:8px 0}
+hr {border:0;border-top:1px solid var(--border);margin:16px 0}
+footer {text-align:center;color:#777080;font-size:11px;margin-top:30px}
+</style>
 </head>
 <body>
-
-<div class="header">
+<div class="wrap">
+<header>
   <div class="logo">ZOTIK <span>PLAY</span></div>
-  <div class="sub">YOUR ESPORTS ARENA</div>
-</div>
+  <div class="small" id="connection">Подключение...</div>
+</header>
 
+<!-- РЕГИСТРАЦИЯ -->
+<section id="authPage" class="hidden">
+  <div class="card">
+    <h2>Добро пожаловать!</h2>
+    <p class="small">Создай аккаунт ZOTIK PLAY, чтобы играть и участвовать в турнирах.</p>
 
-<div class="balance">
-  <div>
-    <div class="balance-label">💎 МОЙ БАЛАНС</div>
-    <div class="balance-value" id="userBalance">$0.00</div>
-  </div>
-  <button class="add-money" onclick="topUp()">＋</button>
-</div>
-
-<div class="section-title">🎮 ИГРЫ</div>
-
-<div class="games">
-
-  <div class="game" onclick="choose('Dota 2')">
-    <div class="art">
-      <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/570/header.jpg">
+    <div id="emailStep">
+      <h3>Шаг 1. Твоя почта</h3>
+      <input id="email" type="email" placeholder="Введите email">
+      <button class="primary" onclick="sendCode()">Получить код</button>
     </div>
-    <div class="game-name">DOTA 2</div>
-  </div>
 
-  <div class="game" onclick="choose('CS2')">
-    <div class="art">
-      <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg">
+    <div id="codeStep" class="hidden">
+      <h3>Шаг 2. Подтверждение почты</h3>
+      <p class="small">Введи шестизначный код из письма.</p>
+      <input id="code" inputmode="numeric" maxlength="6" placeholder="000000">
+      <button class="primary" onclick="verifyCode()">Подтвердить код</button>
     </div>
-    <div class="game-name">COUNTER STRIKE 2</div>
-  </div>
 
-<div class="game" onclick="choose('Brawl Stars')">
-    <div class="art">
-      <img src="https://cdn.brawlstars.com/game-assets/brawl-stars-logo.png">
+    <div id="profileStep" class="hidden">
+      <h3>Шаг 3. Создание аккаунта</h3>
+      <input id="nickname" maxlength="20" placeholder="Никнейм (3–20 символов)">
+      <input id="password" type="password" placeholder="Пароль (минимум 8 символов)">
+      <button class="primary" onclick="register()">Создать аккаунт</button>
     </div>
-    <div class="game-name">BRAWL STARS</div>
+    <div id="authMessage"></div>
   </div>
+</section>
 
-  <div class="game" onclick="choose('Standoff 2')">
-    <div class="art">
-      <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2507950/header.jpg">
+<!-- ГЛАВНАЯ -->
+<section id="homePage" class="hidden">
+  <div class="card balance">
+    <div>
+      <div class="small">ТВОЙ БАЛАНС</div>
+      <div class="amount" id="balance">$0.00</div>
+      <div class="small" id="nicknameLabel">Игрок</div>
     </div>
-    <div class="game-name">STANDOFF 2</div>
+    <button class="plus" onclick="showPage('walletPage')">+</button>
   </div>
 
-</div>
-
-<div class="streams" onclick="openStreams()">
-  <div class="stream-top">
-    <div class="stream-title">📺 ТРАНСЛЯЦИИ</div>
-    <div class="live">● LIVE</div>
+  <h2>Выбирай игру</h2>
+  <div class="grid">
+    <div class="game" onclick="openGame('Dota 2')">
+      <div class="game-icon">⚔️</div>
+      <div><div class="game-name">DOTA 2</div><div class="game-desc">Сражайся и побеждай</div></div>
+    </div>
+    <div class="game" onclick="openGame('CS2')">
+      <div class="game-icon">🎯</div>
+      <div><div class="game-name">CS2</div><div class="game-desc">Проверь свой скилл</div></div>
+    </div>
+    <div class="game" onclick="openGame('Brawl Stars')">
+      <div class="game-icon">💥</div>
+      <div><div class="game-name">BRAWL STARS</div><div class="game-desc">Играй с друзьями</div></div>
+    </div>
+    <div class="game" onclick="openGame('Standoff 2')">
+      <div class="game-icon">🔫</div>
+      <div><div class="game-name">STANDOFF 2</div><div class="game-desc">Докажи своё мастерство</div></div>
+    </div>
   </div>
-  <div class="stream-description">
-    Смотри турниры и игровые сражения
-  </div>
-</div>
 
-<div class="bottom">
-  <button onclick="openProfile()">👤 Профиль</button>
-  <button onclick="openSettings()">⚙️ Настройки</button>
+  <button class="primary" onclick="showPage('tournamentsPage')">🏆 ОТКРЫТЫЕ ТУРНИРЫ</button>
+  <button class="primary secondary" onclick="showPage('streamsPage')">📺 ТРАНСЛЯЦИИ</button>
+
+  <div class="nav">
+    <button onclick="showPage('profilePage')">👤 Профиль</button>
+    <button onclick="showPage('walletPage')">💰 Баланс</button>
+    <button onclick="showPage('tournamentsPage')">🏆 Турниры</button>
+  </div>
+</section>
+
+<!-- ИГРЫ -->
+<section id="gamePage" class="hidden">
+  <button class="back" onclick="showPage('homePage')">← Назад</button>
+  <div class="card">
+    <h2 id="gameTitle">Игра</h2>
+    <p class="small">Выбери игровой режим.</p>
+    <div id="modes"></div>
+    <button class="primary" onclick="selectMode()">Продолжить</button>
+    <div id="gameMessage"></div>
+  </div>
+</section>
+
+<!-- БАЛАНС -->
+<section id="walletPage" class="hidden">
+  <button class="back" onclick="showPage('homePage')">← Назад</button>
+  <div class="card">
+    <h2>💰 Кошелёк</h2>
+    <div class="small">Текущий баланс</div>
+    <div class="amount" id="walletBalance">$0.00</div>
+    <hr>
+    <h3>Пополнение</h3>
+    <div class="grid">
+      <button onclick="setAmount(5)">$5</button>
+      <button onclick="setAmount(10)">$10</button>
+      <button onclick="setAmount(25)">$25</button>
+      <button onclick="setAmount(50)">$50</button>
+    </div>
+    <input id="customAmount" type="number" min="1" max="1000" step="0.01" placeholder="Или введи сумму в USDT">
+    <button class="primary" onclick="createInvoice()">Пополнить через CryptoBot</button>
+    <div id="walletMessage"></div>
+    <p class="small">Оплачивай только через официальную платёжную страницу CryptoBot.</p>
+  </div>
+</section>
+
+<!-- ТУРНИРЫ -->
+<section id="tournamentsPage" class="hidden">
+  <button class="back" onclick="showPage('homePage')">← Назад</button>
+  <h2>🏆 Турниры</h2>
+  <p class="small">Публичные турниры ZOTIK PLAY.</p>
+  <button class="primary" onclick="showPage('createTournamentPage')">＋ Создать турнир</button>
+  <div id="tournamentList">
+    <div class="notice">Список турниров появится после подключения турнирного API сервера.</div>
+  </div>
+</section>
+
+<!-- СОЗДАНИЕ ТУРНИРА -->
+<section id="createTournamentPage" class="hidden">
+  <button class="back" onclick="showPage('tournamentsPage')">← Назад</button>
+  <div class="card">
+    <h2>Создать турнир</h2>
+    <input id="tName" placeholder="Название турнира">
+    <select id="tGame">
+      <option>Dota 2</option>
+      <option>CS2</option>
+      <option>Brawl Stars</option>
+      <option>Standoff 2</option>
+    </select>
+    <input id="tMode" placeholder="Режим турнира">
+    <input id="tFee" type="number" min="0" step="0.01" placeholder="Взнос за участие (USDT)">
+    <input id="tCapacity" type="number" min="2" placeholder="Количество участников или команд">
+    <input id="tTime" type="datetime-local">
+    <textarea id="tRules" placeholder="Правила турнира"></textarea>
+    <button class="primary" onclick="createTournament()">Опубликовать турнир</button>
+    <div id="createMessage"></div>
+    <div class="notice">Публикация и запись требуют подключения серверных API. Пока эта форма является интерфейсом.</div>
+  </div>
+</section>
+
+<!-- ПРОФИЛЬ -->
+<section id="profilePage" class="hidden">
+  <button class="back" onclick="showPage('homePage')">← Назад</button>
+  <div class="card">
+    <h2>👤 Профиль</h2>
+    <h3 id="profileNickname">Игрок</h3>
+    <div class="small" id="profileEmail"></div>
+    <hr>
+    <p>🏆 Победы: <b id="wins">0</b></p>
+    <p>❌ Поражения: <b id="losses">0</b></p>
+    <p>💰 Выиграно: <b id="earned">$0.00</b></p>
+  </div>
+</section>
+
+<!-- ТРАНСЛЯЦИИ -->
+<section id="streamsPage" class="hidden">
+  <button class="back" onclick="showPage('homePage')">← Назад</button>
+  <div class="card">
+    <h2>📺 Трансляции</h2>
+    <p class="small">Здесь будут отображаться трансляции матчей и турниров.</p>
+    <div class="notice">Пока активных трансляций нет.</div>
+  </div>
+</section>
+
+<footer>ZOTIK PLAY © 2026</footer>
 </div>
 
 <script>
-const tg = window.Telegram.WebApp;
-
-
-tg.ready();
-tg.expand();
-
-function sendAction(action) {
-  tg.sendData(JSON.stringify({
-    action: action
-  }));
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) {
+  tg.ready();
+  tg.expand();
 }
 
-function choose(game) {
-  tg.sendData(JSON.stringify({
-    action: "choose_game",
-    game: game
-  }));
+const API = "https://lucid-creativity-production-b50955f0.up.railway.app";
+let currentGame = "";
+let selectedGameMode = "";
+let currentEmail = "";
+let userData = null;
+let balanceValue = 0;
+
+function initData() {
+  return tg && tg.initData ? tg.initData : "";
 }
 
-let selectedTopUp = 0;
-
-function topUp() {
-  document.getElementById("topupModal").style.display = "flex";
+function money(value) {
+  return "$" + Number(value || 0).toFixed(2);
 }
 
-function closeTopUp() {
-  document.getElementById("topupModal").style.display = "none";
+function message(id, text, type="error") {
+  const el = document.getElementById(id);
+  if (el) {
+    el.className = type;
+    el.textContent = text;
+  }
 }
 
-function selectTopUp(amount, button) {
-  selectedTopUp = amount;
-
-  document.getElementById("customTopUp").value = "";
-
-  document.querySelectorAll(".topup-options button").forEach(btn => {
-    btn.classList.remove("selected");
+async function api(path, data={}) {
+  const response = await fetch(API + path, {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({...data, initData:initData()})
   });
-
-  button.classList.add("selected");
+  let result;
+  try { result = await response.json(); }
+  catch { throw new Error("Сервер вернул неправильный ответ"); }
+  if (!response.ok || result.ok === false) {
+    throw new Error(result.error || result.message || "Ошибка сервера");
+  }
+  return result;
 }
 
-async function continueTopUp() {
-  const custom = Number(document.getElementById("customTopUp").value);
-  const amount = custom > 0 ? custom : selectedTopUp;
+function showPage(id) {
+  document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo(0,0);
+}
 
-  if (!amount || amount < 1) {
-    alert("Выбери сумму пополнения!");
+function setAmount(value) {
+  document.getElementById("customAmount").value = value;
+}
+
+async function checkAccount() {
+  if (!initData()) {
+    document.getElementById("connection").textContent = "Открой через Telegram";
+    showPage("authPage");
+    message("authMessage","Открой Mini App через Telegram, чтобы войти.");
     return;
   }
-
   try {
-    const response = await fetch(
-      "https://lucid-creativity-production-b50955f0.up.railway.app/api/create-invoice",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          initData: tg.initData,
-          amount: amount
-        })
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      alert(result.error || "Ошибка создания счёта");
-      return;
+    const result = await api("/api/account-status");
+    document.getElementById("connection").textContent = "Подключено";
+    if (result.registered || result.is_registered || result.account_exists) {
+      userData = result.user || result;
+      showPage("homePage");
+      await loadBalance();
+      updateProfile();
+    } else {
+      showPage("authPage");
     }
-
-    tg.openLink(result.invoice_url);
-
-  } catch (error) {
-    alert("Не удалось подключиться к серверу");
-    console.log(error);
+  } catch(e) {
+    document.getElementById("connection").textContent = "Ошибка соединения";
+    showPage("authPage");
+    message("authMessage",e.message);
   }
 }
-function openStreams() {
-  sendAction("open_streams");
+
+async function sendCode() {
+  const email = document.getElementById("email").value.trim();
+  if (!email || !email.includes("@")) {
+    message("authMessage","Введи правильный email.");
+    return;
+  }
+  currentEmail = email;
+  try {
+    await api("/api/send-email-code",{email});
+    document.getElementById("emailStep").classList.add("hidden");
+    document.getElementById("codeStep").classList.remove("hidden");
+    message("authMessage","Код отправлен на почту.","success");
+  } catch(e) { message("authMessage",e.message); }
 }
 
-function openProfile() {
-  sendAction("open_profile");
+async function verifyCode() {
+  const code = document.getElementById("code").value.trim();
+  if (!/^\d{6}$/.test(code)) {
+    message("authMessage","Введи шестизначный код.");
+    return;
+  }
+  try {
+    await api("/api/verify-email-code",{email:currentEmail,code});
+    document.getElementById("codeStep").classList.add("hidden");
+    document.getElementById("profileStep").classList.remove("hidden");
+    message("authMessage","Почта подтверждена.","success");
+  } catch(e) { message("authMessage",e.message); }
 }
 
-function openSettings() {
-  sendAction("open_settings");
+async function register() {
+  const nickname = document.getElementById("nickname").value.trim();
+  const password = document.getElementById("password").value;
+  if (nickname.length < 3 || nickname.length > 20) {
+    message("authMessage","Никнейм должен быть от 3 до 20 символов.");
+    return;
+  }
+  if (password.length < 8 || password.length > 128) {
+    message("authMessage","Пароль должен быть от 8 до 128 символов.");
+    return;
+  }
+  try {
+    const result = await api("/api/register",{
+      email:currentEmail,nickname,password
+    });
+    userData = result.user || {nickname,email:currentEmail};
+    message("authMessage","Аккаунт создан!","success");
+    showPage("homePage");
+    await loadBalance();
+    updateProfile();
+  } catch(e) { message("authMessage",e.message); }
 }
+
+async function loadBalance() {
+  try {
+    const result = await api("/api/balance");
+    balanceValue = Number(result.balance ?? (Number(result.balance_cents || 0)/100));
+    document.getElementById("balance").textContent = money(balanceValue);
+    document.getElementById("walletBalance").textContent = money(balanceValue);
+  } catch(e) {
+    console.warn("Не удалось получить баланс:",e.message);
+  }
+}
+
+async function createInvoice() {
+  const amount = Number(document.getElementById("customAmount").value);
+  if (!Number.isFinite(amount) || amount < 1 || amount > 1000) {
+    message("walletMessage","Введи сумму от 1 до 1000 USDT.");
+    return;
+  }
+  try {
+    const result = await api("/api/create-invoice",{amount});
+    if (!result.invoice_url) throw new Error("Ссылка на оплату не получена.");
+    if (tg) tg.openLink(result.invoice_url);
+    else window.open(result.invoice_url,"_blank");
+    message("walletMessage","Счёт создан. После оплаты обнови баланс.","success");
+  } catch(e) { message("walletMessage",e.message); }
+}
+
+function updateProfile() {
+  const nickname = userData?.nickname || userData?.username || "Игрок";
+  document.getElementById("nicknameLabel").textContent = nickname;
+  document.getElementById("profileNickname").textContent = nickname;
+  document.getElementById("profileEmail").textContent = userData?.email || "";
+}
+
+function openGame(game) {
+  currentGame = game;
+  selectedGameMode = "";
+  document.getElementById("gameTitle").textContent = game;
+  const modes = {
+    "Dota 2":["1 на 1","5 на 5 BO3","Турнир на 6 команд","Турнир на 10 команд"],
+    "CS2":["1 на 1","2 на 2","3 на 3","5 на 5"],
+    "Brawl Stars":["Одиночное столкновение","Парное столкновение 2 на 8"],
+    "Standoff 2":["1 на 1","2 на 2","5 на 5"]
+  };
+  const list = modes[game] || [];
+  document.getElementById("modes").innerHTML = list.map((m,i)=>
+    `<div class="mode" onclick="chooseMode(this,${i})">${m}</div>`
+  ).join("");
+  message("gameMessage","");
+  showPage("gamePage");
+}
+
+function chooseMode(element,index) {
+  document.querySelectorAll(".mode").forEach(x=>x.classList.remove("selected"));
+  element.classList.add("selected");
+  selectedGameMode = element.textContent;
+}
+
+function selectMode() {
+  if (!selectedGameMode) {
+    message("gameMessage","Сначала выбери режим.");
+    return;
+  }
+  message("gameMessage",
+    "Выбран режим: "+selectedGameMode+". Подключение поиска матча будет добавлено после согласования игрового API.",
+    "success"
+  );
+}
+
+function createTournament() {
+  message("createMessage",
+    "Форма готова, но публикация турниров требует серверного API. Не оплачивай взносы через эту форму.",
+    "error"
+  );
+}
+
+checkAccount();
 </script>
-<div class="topup-modal" id="topupModal">
-  <div class="topup-content">
-    <button class="topup-close" onclick="closeTopUp()">✕</button>
-
-    <h2>💎 ПОПОЛНЕНИЕ БАЛАНСА</h2>
-    <p>Выбери сумму</p>
-
-    <div class="topup-options">
-      <button onclick="selectTopUp(5, this)">$5</button>
-      <button onclick="selectTopUp(10, this)">$10</button>
-      <button onclick="selectTopUp(25, this)">$25</button>
-      <button onclick="selectTopUp(50, this)">$50</button>
-   </div>
-
-    <input
-      id="customTopUp"
-      type="number"
-      placeholder="Своя сумма в USDT"
-      min="1"
-    >
-
-    <div class="topup-bonus">
-      🎁 Бонусы при каждом пополнении!
-    </div>
-
-    <button class="topup-continue" onclick="continueTopUp()">
-      Продолжить →
-    </button>
-
-    <p class="topup-payment">Оплата через CryptoBot · USDT</p>
-  </div>
-</div> 
-
 </body>
 </html>
