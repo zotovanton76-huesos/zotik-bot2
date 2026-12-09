@@ -592,34 +592,34 @@ async def send_email_code_api(request):
                      code.encode()
                  ).hexdigest()
 
-                conn.execute("""
-                    INSERT OR REPLACE INTO email_verifications
-                    (user_id, email, code_hash, expires_at, attempts, verified_at)
-                    VALUES (?, ?, ?, ?, 0, NULL)
-                """, (
-                    user_id,
-                    email,
-                    code_hash,
-                    int(time.time()) + 600
-                ))
+                 conn.execute("""
+                     INSERT OR REPLACE INTO email_verifications
+                     (user_id, email, code_hash, expires_at, attempts, verified_at)
+                     VALUES (?, ?, ?, ?, 0, NULL)
+                 """, (
+                     user_id,
+                     email,
+                     code_hash,
+                     int(time.time()) + 600
+                 ))
 
-            await asyncio.to_thread(
-                send_verification_email,
-                email,
-                code
-            )
+             await asyncio.to_thread(
+                 send_verification_email,
+                 email,
+                 code
+             )
 
-            return web.json_response({
-                "success": True,
-                "message": "Код отправлен на почту"
-            })
+             return web.json_response({
+                 "success": True,
+                 "message": "Код отправлен на почту"
+             })
 
-        except Exception as error:
-            print("Ошибка отправки кода:", repr(error))
-            return web.json_response(
-                {"error": "Не удалось отправить код"},
-                status=500
-            )
+         except Exception as error:
+             print("Ошибка отправки кода:", repr(error))
+             return web.json_response(
+                 {"error": "Не удалось отправить код"},
+                 status=500
+             )
 async def verify_email_code_api(request):
         try:
             payload = await request.json()
