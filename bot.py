@@ -673,7 +673,7 @@ async def verify_email_code_api(request):
                     )
 
                 saved_email, saved_hash, expires_at, attempts = row
-and if saved_email != email:
+ if saved_email != email:
                     return web.json_response(
                         {"error": "Email не совпадает"},
                         status=400
