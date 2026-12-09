@@ -553,44 +553,44 @@ async def start_web_server(application):
 )
 
     
- async def send_email_code_api(request):
-     try:
-         payload = await request.json()
+async def send_email_code_api(request):
+    try:
+        payload = await request.json()
 
-         user_data = verify_telegram_init_data(
+        user_data = verify_telegram_init_data(
                 payload.get("initData", "")
-         )
+        )
 
-         if not user_data:
-              return web.json_response(
-               {"error": "Ошибка авторизации Telegram"},
-               status=401
-               )
+        if not user_data:
+             return web.json_response(
+             {"error": "Ошибка авторизации Telegram"},
+             status=401
+             )
 
-            user_id = int(user_data["id"])
-            email = payload.get("email", "").strip().lower()
+             user_id = int(user_data["id"])
+             email = payload.get("email", "").strip().lower()
 
-            if "@" not in email or "." not in email:
-                return web.json_response(
-                    {"error": "Введите правильный email"},
-                    status=400
-                )
+             if "@" not in email or "." not in email:
+                 return web.json_response(
+                     {"error": "Введите правильный email"},
+                     status=400
+                 )
 
-            with sqlite3.connect(DATABASE) as conn:
-                existing = conn.execute(
-                    "SELECT user_id FROM users WHERE email = ?",
-                    (email,)
-                ).fetchone()
+             with sqlite3.connect(DATABASE) as conn:
+                 existing = conn.execute(
+                     "SELECT user_id FROM users WHERE email = ?",
+                     (email,)
+                 ).fetchone()
 
-                if existing:
-                    return web.json_response(
-                        {"error": "Эта почта уже зарегистрирована"},
-                        status=409
-                    )
-                    code = str(secrets.randbelow(900000) + 100000)
-                code_hash = hashlib.sha256(
-                    code.encode()
-                ).hexdigest()
+                 if existing:
+                     return web.json_response(
+                         {"error": "Эта почта уже зарегистрирована"},
+                         status=409
+                     )
+                     code = str(secrets.randbelow(900000) + 100000)
+                 code_hash = hashlib.sha256(
+                     code.encode()
+                 ).hexdigest()
 
                 conn.execute("""
                     INSERT OR REPLACE INTO email_verifications
