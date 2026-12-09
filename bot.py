@@ -886,57 +886,57 @@ async def create_invoice_api(request):
                 {"error": "Не удалось создать счёт"},
                 status=500
             )
-async def invoice_options(request):
-    return web.Response(
-        status=204,
-        headers={
-            "Access-Control-Allow-Origin":
-                "https://zotovanton76-huesos.github.io",
-            "Access-Control-Allow-Methods": "POST, OPTIONS",
-            "Access-Control-Allow-Headers": "Content-Type"
-        }
+    async def invoice_options(request):
+        return web.Response(
+            status=204,
+            headers={
+                "Access-Control-Allow-Origin":
+                    "https://zotovanton76-huesos.github.io",
+                "Access-Control-Allow-Methods": "POST, OPTIONS",
+                "Access-Control-Allow-Headers": "Content-Type"
+            }
+        )
+
+    web_app.router.add_post(
+        "/api/create-invoice",
+        create_invoice_api
     )
 
-web_app.router.add_post(
-    "/api/create-invoice",
-    create_invoice_api
-)
+    web_app.router.add_options(
+        "/api/create-invoice",
+        invoice_options
+    )
 
-web_app.router.add_options(
-    "/api/create-invoice",
-    invoice_options
-)
+    web_app.router.add_post(
+        "/api/send-email-code",
+        send_email_code_api
+    )
 
-web_app.router.add_post(
-    "/api/send-email-code",
-    send_email_code_api
-)
+    web_app.router.add_options(
+        "/api/send-email-code",
+         invoice_options
+    )
 
-web_app.router.add_options(
-    "/api/send-email-code",
-    invoice_options
-)
+    web_app.router.add_post(
+        "/api/verify-email-code",
+         verify_email_code_api
+    )
 
-web_app.router.add_post(
-    "/api/verify-email-code",
-    verify_email_code_api
-)
+    web_app.router.add_options(
+        "/api/verify-email-code",
+         invoice_options
+    )
 
-web_app.router.add_options(
-    "/api/verify-email-code",
-    invoice_options
-)
+    runner = web.AppRunner(web_app)
+    await runner.setup()
 
-runner = web.AppRunner(web_app)
-await runner.setup()
+    port = int(os.getenv("PORT", "8080"))
 
-port = int(os.getenv("PORT", "8080"))
+    site = web.TCPSite(runner, "0.0.0.0", port)
+    await site.start()
 
-site = web.TCPSite(runner, "0.0.0.0", port)
-await site.start()
-
-application.bot_data["web_runner"] = runner
-print(f"TohaPlay API запущен на порту {port}")
+    application.bot_data["web_runner"] = runner
+    print(f"TohaPlay API запущен на порту {port}")
 
 
 
