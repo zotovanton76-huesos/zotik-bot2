@@ -549,9 +549,11 @@ async def callback_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
             await q.edit_message_text("Готовность подтверждена! Ждите данные комнаты от организатора.")
         except Exception as e: await q.answer(str(e),show_alert=True)
 
+
 async def post_init(application: Application):
-    global APP; APP=application
-    await start_web_server(application)
+    global APP
+    APP = application
+
 async def post_shutdown(application: Application):
     await stop_web_server(application)
 
