@@ -3,7 +3,7 @@ Python 3.11+. Requirements: python-telegram-bot>=21,<23, aiohttp>=3.9
 Secrets/configuration are read from environment variables (Railway Variables).
 """
 from __future__ import annotations
-import os, re, json, time, hmac, hashlib, secrets, sqlite3, asyncio, logging, smtplib
+import os, re, json, time, hmac, hashlib, secrets, sqlite3, asyncio, logging, base64
 from email.message import EmailMessage
 from contextlib import contextmanager
 from datetime import datetime, timezone
