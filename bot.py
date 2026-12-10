@@ -1,3 +1,10 @@
+from __future__ import annotations
+from telegram.ext import (
+    Application,
+    CommandHandler,
+    CallbackQueryHandler,
+    ContextTypes,
+)
 async def api_admin_users(request):
     d=await body(request); uid=auth(d)["user_id"]
     if uid not in ADMIN_IDS: raise web.HTTPForbidden(text="Нет доступа")
@@ -52,7 +59,7 @@ async def create_web_app():
         method,path=route.split(" "); app.router.add_route(method,path,handler)
     return app
 
-APP: Application | None = None
+APP = None
 async def start_web_server(application: Application):
     app=await create_web_app(); runner=web.AppRunner(app); await runner.setup()
     site=web.TCPSite(runner,"0.0.0.0",PORT); await site.start()
