@@ -555,7 +555,7 @@ async def post_init(application: Application):
     APP = application
 
 async def post_shutdown(application: Application):
-    await stop_web_server(application)
+    pass
 
 
 async def main():
