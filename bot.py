@@ -463,18 +463,46 @@ async def post_init(application: Application):
 async def post_shutdown(application: Application):
     await stop_web_server(application)
 
+
 async def main():
     init_db()
-    if not BOT_TOKEN: raise RuntimeError("Добавьте BOT_TOKEN в Railway Variables")
-    application=Application.builder().token(BOT_TOKEN).post_init(post_init).post_shutdown(post_shutdown).build()
-    application.add_handler(CommandHandler("start",start_cmd))
+
+    if not BOT_TOKEN:
+        raise RuntimeError("Добавьте BOT_TOKEN в Railway Variables")
+
+    application = (
+        Application.builder()
+        .token(BOT_TOKEN)
+        .post_init(post_init)
+        .post_shutdown(post_shutdown)
+        .build()
+    )
+
+    application.add_handler(CommandHandler("start", start_cmd))
     application.add_handler(CallbackQueryHandler(callback_handler))
-    log.info("Toha PLAY starting")
-    await application.initialize(); await application.start(); await application.updater.start_polling(drop_pending_updates=False)
+
+    log.info("TohaPlay starting")
+
+    await application.initialize()
+    await application.start()
+
+    # Запускаем веб-сервер для Mini App
+    await start_web_server(application)
+
+    await application.updater.start_polling(
+        drop_pending_updates=False
+    )
+
     try:
-        while True: await asyncio.sleep(3600)
+        while True:
+            await asyncio.sleep(3600)
     finally:
-        await application.updater.stop(); await application.stop(); await application.shutdown()
+        await application.updater.stop()
+        await stop_web_server(application)
+        await application.stop()
+        await application.shutdown()
+
 
 if __name__ == "__main__":
     asyncio.run(main())
+
