@@ -161,12 +161,12 @@ async def api_send_email_code(request):
         if existing: raise web.HTTPConflict(text="Этот Email уже используется")
     code = f"{secrets.randbelow(1000000):06d}"
     try:
-    await send_email(email, code)
-except Exception:
-    log.exception("ОШИБКА ОТПРАВКИ EMAIL")
-    raise web.HTTPInternalServerError(
-        text="Не удалось отправить письмо. Проверьте настройки Email."
-    )
+        await send_email(email, code)
+    except Exception:
+        log.exception("ОШИБКА ОТПРАВКИ EMAIL")
+        raise web.HTTPInternalServerError(
+            text="Не удалось отправить письмо. Проверьте настройки Email."
+        )
     with db() as c:
         c.execute("INSERT INTO email_verifications(user_id,email,code_hash,expires_at,attempts,created_at) VALUES(?,?,?,?,0,?) ON CONFLICT(user_id) DO UPDATE SET email=excluded.email,code_hash=excluded.code_hash,expires_at=excluded.expires_at,attempts=0,created_at=excluded.created_at", (uid,email,code_digest(uid,email,code),now_ts()+600,now_ts()))
         c.execute("INSERT OR IGNORE INTO users(user_id,created_at) VALUES(?,?)", (uid,now_ts()))
