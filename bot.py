@@ -232,6 +232,46 @@ async def api_check_invoice(request):
         p = c.execute("SELECT status FROM payments WHERE invoice_id=?", (invoice_id,)).fetchone()
         u = c.execute("SELECT balance_cents FROM users WHERE user_id=?", (uid,)).fetchone()
     return web.json_response({"ok":True,"status":p["status"],"paid":p["status"]=="paid","balance_cents":u["balance_cents"] if u else 0,"balance":(u["balance_cents"]/100 if u else 0)})
+
+async def api_payment_history(request):
+    d = await body(request)
+    uid = auth(d)["user_id"]
+
+    with db() as c:
+        rows = c.execute(
+            """
+            SELECT
+                invoice_id,
+                amount_cents,
+                asset,
+                status,
+                created_at,
+                paid_at
+            FROM payments
+            WHERE user_id = ?
+            ORDER BY created_at DESC
+            LIMIT 50
+            """,
+            (uid,)
+        ).fetchall()
+
+    payments = []
+    for row in rows:
+        payments.append({
+            "invoice_id": row["invoice_id"],
+            "amount_cents": row["amount_cents"],
+            "amount": row["amount_cents"] / 100,
+            "asset": row["asset"],
+            "status": row["status"],
+            "created_at": row["created_at"],
+            "paid_at": row["paid_at"]
+        })
+
+    return web.json_response({
+        "ok": True,
+        "payments": payments
+    })
+
 async def api_tournament_list(request):
     with db() as c:
         rows=c.execute("SELECT t.*, (SELECT COUNT(*) FROM tournament_players p WHERE p.tournament_id=t.id AND p.status IN ('joined','ready')) AS players FROM tournaments t WHERE t.status IN ('open','full','ready_check','started') ORDER BY t.created_at DESC LIMIT 100").fetchall()
