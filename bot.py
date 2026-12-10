@@ -1,6 +1,7 @@
 from __future__ import annotations
-from telegram.ext import (
 import asyncio
+from telegram.ext import (
+
     Application,
     CommandHandler,
     CallbackQueryHandler,
