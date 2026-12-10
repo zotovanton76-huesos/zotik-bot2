@@ -139,7 +139,7 @@ def code_digest(uid: int, email: str, code: str) -> str:
 async def send_email(to_email: str, code: str):
     if not EMAIL_ADDRESS or not EMAIL_APP_PASSWORD: raise RuntimeError("Email не настроен в Railway Variables")
     msg = EmailMessage(); msg["Subject"] = "Код подтверждения Toha PLAY"; msg["From"] = EMAIL_ADDRESS; msg["To"] = to_email
-    msg.set_content(f"Ваш код подтверждения ZOTIK PLAY: {code}\nКод действует 10 минут. Если вы не запрашивали код, проигнорируйте письмо.")
+    msg.set_content(f"Ваш код подтверждения Toha PLAY: {code}\nКод действует 10 минут. Если вы не запрашивали код, проигнорируйте письмо.")
     def _send():
         with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as s:
             s.login(EMAIL_ADDRESS, EMAIL_APP_PASSWORD); s.send_message(msg)
@@ -469,7 +469,7 @@ async def main():
     application=Application.builder().token(BOT_TOKEN).post_init(post_init).post_shutdown(post_shutdown).build()
     application.add_handler(CommandHandler("start",start_cmd))
     application.add_handler(CallbackQueryHandler(callback_handler))
-    log.info("ZOTIK PLAY starting")
+    log.info("Toha PLAY starting")
     await application.initialize(); await application.start(); await application.updater.start_polling(drop_pending_updates=False)
     try:
         while True: await asyncio.sleep(3600)
