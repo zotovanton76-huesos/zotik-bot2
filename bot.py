@@ -136,14 +136,60 @@ def password_digest(password: str) -> str:
 def code_digest(uid: int, email: str, code: str) -> str:
     return hashlib.sha256(f"{uid}:{email.lower()}:{code}".encode()).hexdigest()
 
+
 async def send_email(to_email: str, code: str):
-    if not EMAIL_ADDRESS or not EMAIL_APP_PASSWORD: raise RuntimeError("Email не настроен в Railway Variables")
-    msg = EmailMessage(); msg["Subject"] = "Код подтверждения Toha PLAY"; msg["From"] = EMAIL_ADDRESS; msg["To"] = to_email
-    msg.set_content(f"Ваш код подтверждения Toha PLAY: {code}\nКод действует 10 минут. Если вы не запрашивали код, проигнорируйте письмо.")
+    from email.message import EmailMessage
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+
+    if not EMAIL_ADDRESS:
+        raise RuntimeError("EMAIL_ADDRESS не настроен в Railway Variables")
+
+    token_b64 = os.environ.get("GMAIL_TOKEN_B64")
+    credentials_b64 = os.environ.get("GMAIL_CREDENTIALS_B64")
+
+    if not token_b64 or not credentials_b64:
+        raise RuntimeError("Не настроены GMAIL_TOKEN_B64 или GMAIL_CREDENTIALS_B64")
+
+    SCOPES = ["https://www.googleapis.com/auth/gmail.send"]
+
     def _send():
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as s:
-            s.login(EMAIL_ADDRESS, EMAIL_APP_PASSWORD); s.send_message(msg)
+        token_info = json.loads(base64.b64decode(token_b64).decode("utf-8"))
+        client_info = json.loads(base64.b64decode(credentials_b64).decode("utf-8"))
+
+        client = client_info.get("installed") or client_info.get("web")
+        if not client:
+            raise RuntimeError("Неверный формат GMAIL_CREDENTIALS_B64")
+
+        token_info.setdefault("client_id", client["client_id"])
+        token_info.setdefault("client_secret", client["client_secret"])
+        token_info.setdefault("token_uri", client.get("token_uri", "https://oauth2.googleapis.com/token"))
+
+        creds = Credentials.from_authorized_user_info(token_info, SCOPES)
+
+        if creds.expired and creds.refresh_token:
+            creds.refresh(Request())
+
+        msg = EmailMessage()
+        msg["Subject"] = "Код подтверждения TohaPlay"
+        msg["From"] = EMAIL_ADDRESS
+        msg["To"] = to_email
+        msg.set_content(
+            f"Ваш код подтверждения TohaPlay: {code}\n"
+            "Код действует 10 минут. Если вы не запрашивали код, проигнорируйте письмо."
+        )
+
+        raw = base64.urlsafe_b64encode(msg.as_bytes()).decode("utf-8")
+
+        service = build("gmail", "v1", credentials=creds, cache_discovery=False)
+        service.users().messages().send(
+            userId="me",
+            body={"raw": raw}
+        ).execute()
+
     await asyncio.to_thread(_send)
+
 
 async def api_health(request): return web.json_response({"ok": True, "service": "zotik-play"})
 async def api_account_status(request):
