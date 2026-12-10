@@ -1,4 +1,4 @@
-"""ZOTIK PLAY Telegram bot + Mini App backend.
+"""Toha PLAY Telegram bot + Mini App backend.
 Python 3.11+. Requirements: python-telegram-bot>=21,<23, aiohttp>=3.9
 Secrets/configuration are read from environment variables (Railway Variables).
 """
@@ -138,7 +138,7 @@ def code_digest(uid: int, email: str, code: str) -> str:
 
 async def send_email(to_email: str, code: str):
     if not EMAIL_ADDRESS or not EMAIL_APP_PASSWORD: raise RuntimeError("Email не настроен в Railway Variables")
-    msg = EmailMessage(); msg["Subject"] = "Код подтверждения ZOTIK PLAY"; msg["From"] = EMAIL_ADDRESS; msg["To"] = to_email
+    msg = EmailMessage(); msg["Subject"] = "Код подтверждения Toha PLAY"; msg["From"] = EMAIL_ADDRESS; msg["To"] = to_email
     msg.set_content(f"Ваш код подтверждения ZOTIK PLAY: {code}\nКод действует 10 минут. Если вы не запрашивали код, проигнорируйте письмо.")
     def _send():
         with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as s:
@@ -204,7 +204,7 @@ async def api_create_invoice(request):
     except Exception: raise web.HTTPBadRequest(text="Некорректная сумма")
     if not 1 <= amount <= 500: raise web.HTTPBadRequest(text="Сумма пополнения должна быть от 1 до 500 USDT")
     cents = round(amount*100); payload = json.dumps({"uid":uid,"nonce":secrets.token_hex(8)})
-    result = await crypto_request("createInvoice", {"asset":"USDT","amount":f"{cents/100:.2f}","description":"Пополнение баланса ZOTIK PLAY","payload":payload,"allow_comments":False,"allow_anonymous":False})
+    result = await crypto_request("createInvoice", {"asset":"USDT","amount":f"{cents/100:.2f}","description":"Пополнение баланса Toha PLAY","payload":payload,"allow_comments":False,"allow_anonymous":False})
     invoice_id = str(result["invoice_id"])
     with db() as c: c.execute("INSERT INTO payments(user_id,invoice_id,amount_cents,asset,status,created_at) VALUES(?,?,?,'USDT','pending',?)", (uid,invoice_id,cents,now_ts()))
     return web.json_response({"ok":True,"invoice_url":result.get("bot_invoice_url") or result.get("pay_url"),"invoice_id":invoice_id})
@@ -432,8 +432,8 @@ async def start_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
         subscribed=False
     if not subscribed:
         kb=[[InlineKeyboardButton("Подписаться на канал",url=CHANNEL_URL)],[InlineKeyboardButton("Я подписался",callback_data="check_sub")]]
-        await update.message.reply_text("Добро пожаловать в ZOTIK PLAY!\nСначала подпишитесь на наш Telegram-канал, затем нажмите «Я подписался».",reply_markup=InlineKeyboardMarkup(kb)); return
-    await update.message.reply_text("Добро пожаловать в ZOTIK PLAY! Откройте игровую платформу:",reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("Открыть ZOTIK PLAY",web_app=WebAppInfo(url=WEBAPP_URL))]]))
+        await update.message.reply_text("Добро пожаловать в Toha PLAY!\nСначала подпишитесь на наш Telegram-канал, затем нажмите «Я подписался».",reply_markup=InlineKeyboardMarkup(kb)); return
+    await update.message.reply_text("Добро пожаловать в Toha PLAY! Откройте игровую платформу:",reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("Открыть Toha PLAY",web_app=WebAppInfo(url=WEBAPP_URL))]]))
 async def callback_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     q=update.callback_query; await q.answer()
     if q.data=="check_sub":
@@ -441,7 +441,7 @@ async def callback_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
             m=await context.bot.get_chat_member(CHANNEL,q.from_user.id)
             ok=m.status in ("member","administrator","creator")
         except Exception: ok=False
-        if ok: await q.edit_message_text("Подписка подтверждена! Откройте приложение:",reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("Открыть ZOTIK PLAY",web_app=WebAppInfo(url=WEBAPP_URL))]]))
+        if ok: await q.edit_message_text("Подписка подтверждена! Откройте приложение:",reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("Открыть Toha PLAY",web_app=WebAppInfo(url=WEBAPP_URL))]]))
         else: await q.answer("Подписка пока не найдена. Подпишитесь и попробуйте снова.",show_alert=True)
     elif q.data.startswith("ready:"):
         try:
