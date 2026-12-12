@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -68,20 +67,46 @@ h2 {font-size:19px;margin:22px 0 12px}
 h3 {margin:5px 0 8px}
 .grid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .game {
-  min-height:120px;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:145px;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
   background:linear-gradient(145deg,#211832,#110e19);
-  border:1px solid #392750;
+  background-size:cover;
+  background-position:center;
+  border:1px solid #563879;
   border-radius:17px;
   padding:16px;
   cursor:pointer;
+  box-shadow:inset 0 -65px 55px -25px #08070df0,0 8px 24px #0005;
+}
+.game::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(180deg,#08070d20 0%,#08070d38 38%,#08070df2 100%);
+  transition:opacity .2s ease;
+}
+.game:nth-child(1) {
+  background-image:url("https://cdn.akamai.steamstatic.com/steam/apps/570/header.jpg");
+}
+.game:nth-child(2) {
+  background-image:url("https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg");
+}
+.game:nth-child(3) {
+  background-image:url("https://img.redbull.com/images/c_limit%2Cw_1500%2Ch_1000/f_auto%2Cq_auto/redbullcom/2018/12/28/0619a5fd-283c-403f-8b6a-793e79839b5f/brawl-stars");
+}
+.game:nth-child(4) {
+  background-image:url("https://i.ytimg.com/vi/dy8xBPo1BMY/maxresdefault.jpg");
 }
 .game:active {transform:scale(.98)}
-.game-icon {font-size:30px}
-.game-name {font-weight:900;font-size:16px}
-.game-desc {font-size:12px;color:var(--muted);margin-top:5px}
+.game-icon {font-size:25px;filter:drop-shadow(0 2px 5px #000)}
+.game-name {font-weight:900;font-size:16px;text-shadow:0 2px 8px #000}
+.game-desc {font-size:12px;color:#e3ddec;margin-top:5px;text-shadow:0 2px 7px #000}
 .nav {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}
 .nav button {font-size:12px;padding:12px 5px;background:#20182e;border:1px solid var(--border)}
 .primary {width:100%;margin-top:10px}
