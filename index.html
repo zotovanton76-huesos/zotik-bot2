@@ -6,6 +6,23 @@
 <title>TohaPlay</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
+.grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.grid .game {
+  width: 100% !important;
+  height: 160px !important;
+  min-height: 160px !important;
+  max-height: 160px !important;
+  padding: 14px !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  box-sizing: border-box !important;
+}
 :root {
   --bg:#08070d;
   --panel:#12101c;
