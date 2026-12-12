@@ -181,23 +181,25 @@ footer {text-align:center;color:#777080;font-size:11px;margin-top:30px}
 
   <h2>Выбирай игру</h2>
   <div class="grid">
-    <div class="game" onclick="openGame('Dota 2')">
-      <div class="game-icon">⚔️</div>
-      <div><div class="game-name">DOTA 2</div><div class="game-desc">Сражайся и побеждай</div></div>
-    </div>
-    <div class="game" onclick="openGame('CS2')">
-      <div class="game-icon">🎯</div>
-      <div><div class="game-name">CS2</div><div class="game-desc">Проверь свой скилл</div></div>
-    </div>
-    <div class="game" onclick="openGame('Brawl Stars')">
-      <div class="game-icon">💥</div>
-      <div><div class="game-name">BRAWL STARS</div><div class="game-desc">Играй с друзьями</div></div>
-    </div>
-    <div class="game" onclick="openGame('Standoff 2')">
-      <div class="game-icon">🔫</div>
-      <div><div class="game-name">STANDOFF 2</div><div class="game-desc">Докажи своё мастерство</div></div>
-    </div>
-  </div>
+    <div class="game game-dota" onclick="openGame('Dota 2')">
+  <div class="game-icon"></div>
+  <div><div class="game-name">DOTA 2</div><div class="game-desc">Сражайся и побеждай</div></div>
+</div>
+
+<div class="game game-cs2" onclick="openGame('CS2')">
+  <div class="game-icon"></div>
+  <div><div class="game-name">CS2</div><div class="game-desc">Проверь свой скилл</div></div>
+</div>
+
+<div class="game game-brawl" onclick="openGame('Brawl Stars')">
+  <div class="game-icon"></div>
+  <div><div class="game-name">BRAWL STARS</div><div class="game-desc">Играй с друзьями</div></div>
+</div>
+
+<div class="game game-standoff" onclick="openGame('Standoff 2')">
+  <div class="game-icon"></div>
+  <div><div class="game-name">STANDOFF 2</div><div class="game-desc">Докажи своё мастерство</div></div>
+</div>
 
   <button class="primary" onclick="showPage('tournamentsPage')">🏆 ОТКРЫТЫЕ ТУРНИРЫ</button>
   <button class="primary secondary" onclick="showPage('streamsPage')">📺 ТРАНСЛЯЦИИ</button>
