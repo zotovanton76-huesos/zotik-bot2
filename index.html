@@ -67,21 +67,35 @@ h2 {font-size:19px;margin:22px 0 12px}
 h3 {margin:5px 0 8px}
 .grid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .game {
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  min-height:145px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  background:linear-gradient(145deg,#211832,#110e19);
-  background-size:cover;
-  background-position:center;
-  border:1px solid #563879;
-  border-radius:17px;
-  padding:16px;
-  cursor:pointer;
-  box-shadow:inset 0 -65px 55px -25px #08070df0,0 8px 24px #0005;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 160px;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-color: #171321;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid #563879;
+  border-radius: 17px;
+  padding: 16px;
+  box-sizing: border-box;
+  box-shadow: inset 0 -65px 55px -25px #08070df0;
+}
+.game-dota,
+.game-cs2,
+.game-brawl,
+.game-standoff {
+  width: 100%;
+  height: 160px;
+  min-height: 160px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 .game::before {
   content:"";
